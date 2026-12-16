@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking | My Resort</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">My <span>Resort</span></a>
+      <nav>
+        <a href="index.html">Home</a><a href="rooms.html">Our Rooms</a
+        ><a class="active" href="booking.html">Booking</a
+        ><a href="about.html">About Us</a><a href="contact.html">Contact Us</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">BOOK YOUR GETAWAY</p>
+        <h1>Make a reservation</h1>
+        <p>Choose your room and share your stay details.</p>
+      </section>
+      <section class="section booking-layout" id="booking-form">
+        <div class="booking-info">
+          <p class="eyebrow">A STAY TO LOOK FORWARD TO</p>
+          <h2>Your time to unwind.</h2>
+          <p>
+            Complete the form to send your booking request. Our team can confirm
+            availability and payment details with you.
+          </p>
+          <img
+            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85"
+            alt="Resort pool"
+          />
+        </div>
+        <form class="booking-form" action="#" method="get">
+          <h2>Booking details</h2>
+          <label for="fullname">Full name</label
+          ><input
+            id="fullname"
+            name="fullname"
+            type="text"
+            placeholder="Enter your name"
+            required
+          />
+          <label for="email">Email address</label
+          ><input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            required
+          />
+          <label for="phone">Phone number</label
+          ><input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="Enter phone number"
+            required
+          />
+          <label for="room">Select a room</label
+          ><select id="room" name="room" required>
+            <option value="">Choose a room</option>
+            <option>Small Room — ₹3,500 / night</option>
+            <option>Big Room — ₹5,000 / night</option>
+            <option>Large Room — ₹7,500 / night</option>
+          </select>
+          <div class="form-row">
+            <div>
+              <label for="checkin">Check-in</label
+              ><input id="checkin" name="checkin" type="date" required />
+            </div>
+            <div>
+              <label for="checkout">Check-out</label
+              ><input id="checkout" name="checkout" type="date" required />
+            </div>
+          </div>
+          <label for="guests">Number of guests</label
+          ><select id="guests" name="guests">
+            <option>1 Guest</option>
+            <option selected>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+          </select>
+          <label for="requests">Special requests</label
+          ><textarea
+            id="requests"
+            name="requests"
+            rows="4"
+            placeholder="Any preferences? (optional)"
+          ></textarea>
+          <button class="button form-button" type="submit">
+            Submit Booking Request
+          </button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <a class="logo footer-logo" href="index.html">My <span>Resort</span></a>
+      <small>© 2026 Copyright.</small>
+    </footer>
+  </body>
+</html>
