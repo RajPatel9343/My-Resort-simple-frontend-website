@@ -78,7 +78,7 @@ nav a.home {
   color: #fff;
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: 20px;
   letter-spacing: 3px;
   font-weight: 800;
   color: #5a9bc5;
@@ -439,4 +439,380 @@ footer small {
 .contact-detail p {
   margin: 4px 0 0;
   color: var(--muted);
+}
+
+
+
+
+
+
+
+
+
+/* COMPACT FOOTER */
+.site-footer {
+  background-color: #172b3a;
+  color: white;
+  padding: 25px 6% 10px;
+  margin-top: 25px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.footer-box h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.footer-logo {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.footer-logo span {
+  color: dodgerblue;
+}
+
+.footer-box p {
+  color: #cbd5df;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 6px;
+}
+
+.footer-box a {
+  color: #cbd5df;
+  text-decoration: none;
+  font-size: 12px;
+  transition: 0.3s;
+}
+
+.footer-box a:hover {
+  color: dodgerblue;
+}
+
+/* TEAM MEMBERS */
+.team-member {
+  margin-bottom: 8px;
+}
+
+.team-member p {
+  margin-bottom: 2px;
+}
+
+.team-member a {
+  color: #66b5ff;
+  font-size: 12px;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom {
+  border-top: 1px solid #405261;
+  margin-top: 20px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  color: #cbd5df;
+  font-size: 11px;
+  margin: 0;
+}
+
+.footer-bottom a {
+  color: #cbd5df;
+  text-decoration: none;
+  margin-left: 12px;
+  font-size: 11px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+
+
+
+
+
+/* REVIEW HERO */
+
+.review-hero {
+  background: linear-gradient(
+    rgba(15, 39, 60, 0.75),
+    rgba(15, 39, 60, 0.75)
+  ),
+  url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1500&q=85");
+
+  background-size: cover;
+  background-position: center;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+}
+
+.review-hero h1 {
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.review-hero p {
+  font-size: 16px;
+}
+
+
+/* REVIEW SUMMARY */
+
+.review-summary {
+  text-align: center;
+  padding: 35px 20px;
+  background: #f3f7fb;
+}
+
+.review-summary h2 {
+  font-size: 27px;
+}
+
+.rating-number {
+  font-size: 35px;
+  font-weight: bold;
+  color: #172b3a;
+  margin: 10px 0;
+}
+
+.stars,
+.review-stars {
+  color: #ffb400;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+
+/* CUSTOMER REVIEWS */
+
+.reviews-section {
+  padding: 50px 8%;
+}
+
+.review-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.review-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e3eaf0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0,0,0,0.10);
+}
+
+.review-card h3 {
+  color: #172b3a;
+  margin: 12px 0;
+  font-size: 19px;
+}
+
+.review-card p {
+  color: #65717c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.review-author {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.review-author strong {
+  display: block;
+  color: #172b3a;
+}
+
+.review-author small {
+  color: #777;
+}
+
+
+/* WRITE REVIEW FORM */
+
+.write-review {
+  background: #f3f7fb;
+  padding: 50px 20px;
+}
+
+.review-form-container {
+  background: white;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.review-form-container h2 {
+  font-size: 28px;
+  color: #172b3a;
+  margin: 10px 0;
+}
+
+.form-description {
+  color: #777;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  color: #172b3a;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5df;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: dodgerblue;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.review-button {
+  background: dodgerblue;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.review-button:hover {
+  background: #0866c6;
+}
+
+
+/* REVIEW CTA */
+
+.review-cta {
+  background: #172b3a;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.review-cta h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.review-cta p {
+  color: #cbd5df;
+  margin-bottom: 22px;
+}
+
+.review-cta .button {
+  display: inline-block;
+  background: dodgerblue;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+  .review-hero h1 {
+    font-size: 30px;
+  }
+
+  .review-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form-container {
+    padding: 22px;
+  }
+
+  .review-cta h2 {
+    font-size: 21px;
+  }
 }

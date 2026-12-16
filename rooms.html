@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
     <title>Our Rooms | My Resort</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -10,10 +22,13 @@
     <header class="site-header">
       <a class="logo" href="index.html">My <span>Resort</span></a>
       <nav>
-        <a href="index.html">Home</a
-        ><a class="active" href="rooms.html">Our Rooms</a
-        ><a href="booking.html">Booking</a><a href="about.html">About Us</a
-        ><a href="contact.html">Contact Us</a>
+        <a class="home" href="index.html">Home</a>
+        <a href="rooms.html">Our Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="review.html">Reviews</a>
       </nav>
     </header>
     <main>
@@ -21,6 +36,64 @@
         <p class="eyebrow">FIND YOUR SPACE</p>
         <h1>Rooms & Suites</h1>
         <p>Choose the stay that feels right for you.</p>
+      </section>
+
+      
+      
+      <section class="section">
+        <div class="cards room-list">
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+              alt="Small room"
+            />
+            <div class="card-body">
+              <h3>Small Room</h3>
+              <p>Queen bed · 2 guests · Garden view</p>
+              <p>A comfortable room for a relaxing break.</p>
+              <div class="card-bottom">
+                <strong>₹3,500 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+              alt="Big Room"
+            />
+            <div class="card-body">
+              <h3>Big Room</h3>
+              <p>King bed · 2 guests · Pool view</p>
+              <p>
+                Enjoy extra living space, a lounge corner and a refreshing pool
+                view.
+              </p>
+              <div class="card-bottom">
+                <strong>₹5,000 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
+              alt="Large room"
+            />
+            <div class="card-body">
+              <h3>Large Room</h3>
+              <p>2 bedrooms · 4 guests · Private patio</p>
+              <p>
+                A spacious option for families, with room to spend time
+                together.
+              </p>
+              <div class="card-bottom">
+                <strong>₹7,500 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
       <section class="section">
         <div class="cards room-list">
@@ -77,10 +150,157 @@
           </article>
         </div>
       </section>
+      <section class="section">
+        <div class="cards room-list">
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+              alt="Small room"
+            />
+            <div class="card-body">
+              <h3>Small Room</h3>
+              <p>Queen bed · 2 guests · Garden view</p>
+              <p>A comfortable room for a relaxing break.</p>
+              <div class="card-bottom">
+                <strong>₹3,500 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+              alt="Big Room"
+            />
+            <div class="card-body">
+              <h3>Big Room</h3>
+              <p>King bed · 2 guests · Pool view</p>
+              <p>
+                Enjoy extra living space, a lounge corner and a refreshing pool
+                view.
+              </p>
+              <div class="card-bottom">
+                <strong>₹5,000 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
+              alt="Large room"
+            />
+            <div class="card-body">
+              <h3>Large Room</h3>
+              <p>2 bedrooms · 4 guests · Private patio</p>
+              <p>
+                A spacious option for families, with room to spend time
+                together.
+              </p>
+              <div class="card-bottom">
+                <strong>₹7,500 <small>/ night</small></strong
+                ><a href="booking.html#booking-form">Select room</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
     </main>
-    <footer>
-      <a class="logo footer-logo" href="index.html">My <span>Resort</span></a>
-      <small>© 2026 Copyright.</small>
+    
+   <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-box">
+          <a class="footer-logo" href="index.html"> My <span>Resort</span> </a>
+          <p>Relax, enjoy and make memories.</p>
+        </div>
+        <div class="footer-box">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Our Rooms</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="review.html">Reviews</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-box">
+          <h3>Contact Us</h3>
+          <p>Email: myresort@gmail.com</p>
+          <p>Phone: +91 12345 67890</p>
+          <p>Address: Indore, Madhya Pradesh, India</p>
+          <p>Opening Hours: 24/7</p>
+        </div>
+        <div class="footer-box team-box">
+          <h3>Our Team</h3>
+
+          <div class="team-member">
+            <p><strong>Raj Patel</strong></p>
+            <a href="https://github.com/RajPatel9343" target="_blank">GitHub</a>
+            |
+            <a
+              href="https://www.linkedin.com/in/raj-patel-625a8938a/"
+              target="_blank"
+              >LinkedIn</a
+            >
+          </div>
+
+          <div class="team-member">
+            <p><strong>Priyanka Yadav</strong></p>
+            <a
+              href="https://github.com/0832cs251245priyanka-design"
+              target="_blank"
+              >GitHub</a
+            >
+            |
+            <a
+              href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/"
+              target="_blank"
+              >LinkedIn</a
+            >
+          </div>
+
+          <div class="team-member">
+            <p><strong>Purnima Patidar</strong></p>
+            <a href="https://github.com/0832cs251248purnima-rgb" target="_blank"
+              >GitHub</a
+            >
+            |
+            <a
+              href="https://www.linkedin.com/in/purnima-patidar-2a3497445/"
+              target="_blank"
+              >LinkedIn</a
+            >
+          </div>
+
+          <div class="team-member">
+            <p><strong>Raja Dhangar</strong></p>
+            <a href="https://github.com/0832cs251251raja-prog" target="_blank"
+              >GitHub</a
+            >
+            |
+            <a href="#" target="_blank">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Copyright.</p>
+        <div>
+          <a
+            href="index.html"
+            style="
+              background-color: #007bff;
+              color: white;
+              padding: 10px 20px;
+              text-decoration: none;
+              border-radius: 5px;
+            "
+            >Home</a
+          >
+        </div>
+      </div>
     </footer>
   </body>
 </html>
