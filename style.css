@@ -1346,3 +1346,10 @@ footer small {
 .admin-banner { background: linear-gradient(120deg, rgba(8,31,58,.9), rgba(14,74,126,.78)); }
 @media (max-width: 850px) { .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-booking-list { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .admin-toolbar { grid-template-columns: 1fr; } .admin-stats { gap: 10px; } .admin-stat { padding: 14px; } .admin-card-top { flex-direction: column; } .admin-details > div { align-items: flex-start; } }
+
+
+/* PHASE 11: demo reservation status workflow */
+.admin-booking-status-label { margin: 12px 0 0; color: var(--navy); font-size: 13px; font-weight: 700; }
+.admin-status-select { flex: 1 1 100%; min-width: 0; min-height: 42px; padding: 9px 11px; border: 1px solid #cbd8e4; border-radius: 7px; background: #fff; color: var(--ink); font: inherit; }
+.admin-card-actions { align-items: center; }
+.history-status { line-height: 1.5; }

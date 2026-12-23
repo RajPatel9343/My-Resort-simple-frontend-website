@@ -118,7 +118,8 @@ if (bookingForm) {
       rate: rate,
       nights: nights,
       total: rate * nights,
-      status: "Demo request — not confirmed"
+      status: "Demo request — not confirmed",
+      bookingStatus: "Pending review"
     };
     const bookings = readBookings();
     bookings.unshift(booking);
@@ -177,7 +178,7 @@ if (historyList) {
       heading.textContent = booking.room + " booking request";
       const status = document.createElement("p");
       status.className = "history-status";
-      status.textContent = booking.status || "Demo request — not confirmed";
+      status.textContent = "Booking status: " + (booking.bookingStatus || "Pending review") + " · " + (booking.status || "Demo request — not confirmed");
       const details = document.createElement("dl");
       [
         ["Reference", booking.id],
@@ -297,8 +298,24 @@ if (adminList) {
         ["Estimated total", adminMoney(booking.total)]
       ].forEach(function (pair) { details.appendChild(makeAdminDetail(pair[0], pair[1])); });
 
+      const bookingStatusLabel = document.createElement("p");
+      bookingStatusLabel.className = "admin-booking-status-label";
+      bookingStatusLabel.textContent = "Reservation workflow status: " + (booking.bookingStatus || "Pending review");
+
       const actions = document.createElement("div");
       actions.className = "admin-card-actions";
+      const statusSelect = document.createElement("select");
+      statusSelect.className = "admin-status-select";
+      statusSelect.setAttribute("aria-label", "Change reservation workflow status for " + (booking.name || "guest"));
+      statusSelect.dataset.adminAction = "booking-status";
+      statusSelect.dataset.bookingId = booking.id;
+      ["Pending review", "Approved (demo)", "Declined (demo)", "Cancellation requested (demo)", "Cancelled (demo)"].forEach(function (statusValue) {
+        const option = document.createElement("option");
+        option.value = statusValue;
+        option.textContent = statusValue;
+        statusSelect.appendChild(option);
+      });
+      statusSelect.value = booking.bookingStatus || "Pending review";
       const reviewButton = document.createElement("button");
       reviewButton.type = "button";
       reviewButton.className = "button button-outline";
@@ -311,30 +328,41 @@ if (adminList) {
       deleteButton.dataset.adminAction = "delete";
       deleteButton.dataset.bookingId = booking.id;
       deleteButton.textContent = "Delete request";
-      actions.append(reviewButton, deleteButton);
+      actions.append(statusSelect, reviewButton, deleteButton);
 
-      card.append(top, details, actions);
+      card.append(top, bookingStatusLabel, details, actions);
       adminList.appendChild(card);
     });
   }
 
   adminList.addEventListener("click", function (event) {
-    const button = event.target.closest("button[data-admin-action]");
-    if (!button) return;
-    const id = button.dataset.bookingId;
+    const control = event.target.closest("button[data-admin-action]");
+    if (!control) return;
+    const id = control.dataset.bookingId;
     const bookings = readBookings();
     const target = bookings.find(function (item) { return item.id === id; });
     if (!target) return;
 
-    if (button.dataset.adminAction === "review") {
+    if (control.dataset.adminAction === "review") {
       target.adminStatus = target.adminStatus === "reviewed" ? "new" : "reviewed";
-    } else if (button.dataset.adminAction === "delete") {
+    } else if (control.dataset.adminAction === "delete") {
       if (!window.confirm("Delete this demo request from this browser?")) return;
       const remaining = bookings.filter(function (item) { return item.id !== id; });
       localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(remaining));
       renderAdminDashboard();
       return;
     }
+    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    renderAdminDashboard();
+  });
+
+  adminList.addEventListener("change", function (event) {
+    const select = event.target.closest("select[data-admin-action=\"booking-status\"]");
+    if (!select) return;
+    const bookings = readBookings();
+    const target = bookings.find(function (item) { return item.id === select.dataset.bookingId; });
+    if (!target) return;
+    target.bookingStatus = select.value;
     localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
     renderAdminDashboard();
   });
