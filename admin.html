@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Resort demo booking administration dashboard">
+  <title>Admin Dashboard | My Resort</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-container">
+    <a class="logo" href="index.html" aria-label="My Resort home">
+      <img src="My Resort Tropical Escape Logo(1).webp" alt="My Resort logo">
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu">☰</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Our Rooms</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="booking-history.html">Booking History</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-banner admin-banner">
+    <div class="container">
+      <p class="eyebrow">MY RESORT • DEMO MANAGEMENT</p>
+      <h1>Admin Dashboard</h1>
+      <p>Review booking requests saved in this browser.</p>
+    </div>
+  </section>
+
+  <section class="section phase9-section admin-section">
+    <div class="admin-notice" role="note">
+      <strong>Demo dashboard only.</strong> This page has no login or server-side security.
+      Requests are stored in this browser only and are not real reservations. Do not enter
+      real guest or payment information.
+    </div>
+
+    <div class="admin-stats" aria-label="Booking request summary">
+      <article class="admin-stat"><span>Total requests</span><strong id="admin-total">0</strong></article>
+      <article class="admin-stat"><span>New requests</span><strong id="admin-new">0</strong></article>
+      <article class="admin-stat"><span>Reviewed</span><strong id="admin-reviewed">0</strong></article>
+      <article class="admin-stat"><span>Estimated value</span><strong id="admin-value">₹0</strong></article>
+    </div>
+
+    <div class="admin-toolbar">
+      <div class="admin-search">
+        <label for="admin-search">Search requests</label>
+        <input id="admin-search" type="search" placeholder="Search reference, guest or room">
+      </div>
+      <div class="admin-filter">
+        <label for="admin-filter">Filter</label>
+        <select id="admin-filter">
+          <option value="all">All requests</option>
+          <option value="new">New</option>
+          <option value="reviewed">Reviewed</option>
+        </select>
+      </div>
+      <button class="button button-outline" id="admin-refresh" type="button">Refresh</button>
+    </div>
+
+    <div class="admin-list-heading">
+      <h2>Booking requests</h2>
+      <span id="admin-result-count">0 shown</span>
+    </div>
+    <div id="admin-booking-list" class="admin-booking-list" aria-live="polite"></div>
+    <p id="admin-empty" class="history-empty" hidden>No demo booking requests found. Submit a test request from the booking page first.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-box"><h3>My Resort</h3><p>Relax, enjoy and make memories.</p></div>
+    <div class="footer-box"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li><li><a href="booking.html">Booking</a></li><li><a href="booking-history.html">Booking History</a></li></ul></div>
+    <div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Indore, Madhya Pradesh, India</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><a href="index.html">Home</a></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

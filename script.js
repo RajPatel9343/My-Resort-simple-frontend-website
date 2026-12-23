@@ -3,19 +3,14 @@ const menuButton = document.querySelector(".nav-toggle");
 const menu = document.querySelector("#main-nav");
 
 if (menuButton && menu) {
-  // lets the CSS know it is safe to hide the menu on small screens
   document.documentElement.classList.add("js");
-
   function setMenu(isOpen) {
     menu.classList.toggle("open", isOpen);
-    menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   }
-
   menuButton.addEventListener("click", function () {
     setMenu(!menu.classList.contains("open"));
   });
-
-  // close the menu with the Escape key
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && menu.classList.contains("open")) {
       setMenu(false);
@@ -24,10 +19,33 @@ if (menuButton && menu) {
   });
 }
 
+// Phase 8 + 9: booking estimate, demo request storage and history.
+const BOOKING_STORAGE_KEY = "myResortDemoBookings";
+const CURRENT_BOOKING_KEY = "myResortCurrentBookingId";
 
-// Booking estimate and client-side demo request validation
+function readBookings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(BOOKING_STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function formatMoney(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency", currency: "INR", maximumFractionDigits: 0
+  }).format(amount);
+}
+
+function formatDate(dateString) {
+  if (!dateString) return "Not provided";
+  const date = new Date(dateString + "T00:00:00");
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+// Booking form page
 const bookingForm = document.querySelector("#resort-booking-form");
-
 if (bookingForm) {
   const roomSelect = bookingForm.querySelector("#room");
   const checkinInput = bookingForm.querySelector("#checkin");
@@ -36,15 +54,9 @@ if (bookingForm) {
   const nightsOutput = bookingForm.querySelector("#summary-nights");
   const totalOutput = bookingForm.querySelector("#summary-total");
   const messageOutput = bookingForm.querySelector("#summary-message");
-  const feedbackOutput = bookingForm.querySelector("#booking-feedback");
-  const money = new Intl.NumberFormat("en-IN", {
-    style: "currency", currency: "INR", maximumFractionDigits: 0
-  });
-
-  // Prevent selecting a date in the past, using the visitor's local date.
+  const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-    .toISOString().split("T")[0];
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
   checkinInput.min = localToday;
   checkoutInput.min = localToday;
 
@@ -53,28 +65,15 @@ if (bookingForm) {
     const rate = Number(selectedRoom.dataset.price || 0);
     const checkin = checkinInput.value;
     const checkout = checkoutInput.value;
-
-    if (rate) {
-      rateOutput.textContent = money.format(rate) + " / night";
-    } else {
-      rateOutput.textContent = "Select a room";
-    }
-
+    rateOutput.textContent = rate ? money.format(rate) + " / night" : "Select a room";
     if (checkin) {
       checkoutInput.min = checkin > localToday ? checkin : localToday;
-      if (checkout && checkout <= checkin) {
-        checkoutInput.setCustomValidity("Check-out must be after check-in.");
-      } else {
-        checkoutInput.setCustomValidity("");
-      }
+      checkoutInput.setCustomValidity(checkout && checkout <= checkin ? "Check-out must be after check-in." : "");
     } else {
       checkoutInput.setCustomValidity("");
     }
-
     if (rate && checkin && checkout && checkout > checkin) {
-      const start = new Date(checkin + "T00:00:00");
-      const end = new Date(checkout + "T00:00:00");
-      const nights = Math.round((end - start) / 86400000);
+      const nights = Math.round((new Date(checkout + "T00:00:00") - new Date(checkin + "T00:00:00")) / 86400000);
       nightsOutput.textContent = nights + (nights === 1 ? " night" : " nights");
       totalOutput.textContent = money.format(rate * nights);
       messageOutput.textContent = "Estimate only. Final availability and charges must be confirmed by the resort.";
@@ -91,27 +90,257 @@ if (bookingForm) {
 
   bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    feedbackOutput.textContent = "";
     updateBookingEstimate();
-
     if (!bookingForm.checkValidity()) {
       bookingForm.reportValidity();
       return;
     }
-
     const selectedRoom = roomSelect.options[roomSelect.selectedIndex];
-    const start = new Date(checkinInput.value + "T00:00:00");
-    const end = new Date(checkoutInput.value + "T00:00:00");
-    const nights = Math.round((end - start) / 86400000);
-    if (nights < 1) {
-      checkoutInput.setCustomValidity("Check-out must be at least one day after check-in.");
+    const rate = Number(selectedRoom.dataset.price || 0);
+    const nights = Math.round((new Date(checkoutInput.value + "T00:00:00") - new Date(checkinInput.value + "T00:00:00")) / 86400000);
+    if (!rate || nights < 1) {
+      checkoutInput.setCustomValidity("Check-out must be after check-in.");
       checkoutInput.reportValidity();
       return;
     }
+    checkoutInput.setCustomValidity("");
+    const booking = {
+      id: "MR-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      createdAt: new Date().toISOString(),
+      name: bookingForm.querySelector("#fullname").value.trim(),
+      email: bookingForm.querySelector("#email").value.trim(),
+      phone: bookingForm.querySelector("#phone").value.trim(),
+      room: selectedRoom.textContent.split("—")[0].trim(),
+      checkin: checkinInput.value,
+      checkout: checkoutInput.value,
+      guests: Number(bookingForm.querySelector("#guests").value),
+      requests: bookingForm.querySelector("#requests").value.trim(),
+      rate: rate,
+      nights: nights,
+      total: rate * nights,
+      status: "Demo request — not confirmed"
+    };
+    const bookings = readBookings();
+    bookings.unshift(booking);
+    try {
+      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+      sessionStorage.setItem(CURRENT_BOOKING_KEY, booking.id);
+      window.location.href = "booking-confirmation.html";
+    } catch (error) {
+      const feedback = document.querySelector("#booking-feedback");
+      if (feedback) {
+        feedback.textContent = "Your browser could not save this demo request. Check that local storage is enabled, then try again.";
+        feedback.classList.add("is-visible");
+      }
+    }
+  });
+  updateBookingEstimate();
+}
 
-    feedbackOutput.textContent = "Your demo booking request is ready. No reservation has been sent or confirmed. Please contact myresort@gmail.com or +91 12345 67890 to enquire about availability.";
-    feedbackOutput.classList.add("is-visible");
+// Confirmation page
+const confirmationPanel = document.querySelector("#confirmation-details");
+if (confirmationPanel) {
+  const bookingId = sessionStorage.getItem(CURRENT_BOOKING_KEY);
+  const booking = readBookings().find(function (item) { return item.id === bookingId; });
+  if (booking) {
+    const values = {
+      "confirmation-reference": booking.id,
+      "confirmation-name": booking.name,
+      "confirmation-room": booking.room,
+      "confirmation-dates": formatDate(booking.checkin) + " – " + formatDate(booking.checkout),
+      "confirmation-guests": booking.guests + (booking.guests === 1 ? " guest" : " guests"),
+      "confirmation-total": formatMoney(booking.total)
+    };
+    Object.keys(values).forEach(function (id) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = values[id];
+    });
+  } else {
+    confirmationPanel.innerHTML = '<p>No recent demo booking was found in this browser. You can start a new booking request.</p><a class="button" href="booking.html">Start a booking</a>';
+  }
+}
+
+// Booking history page
+const historyList = document.querySelector("#booking-history-list");
+if (historyList) {
+  const emptyMessage = document.querySelector("#booking-history-empty");
+  const clearButton = document.querySelector("#clear-booking-history");
+  function renderBookingHistory() {
+    const bookings = readBookings();
+    historyList.textContent = "";
+    if (emptyMessage) emptyMessage.hidden = bookings.length > 0;
+    if (clearButton) clearButton.hidden = bookings.length === 0;
+    bookings.forEach(function (booking) {
+      const card = document.createElement("article");
+      card.className = "history-card";
+      const heading = document.createElement("h2");
+      heading.textContent = booking.room + " booking request";
+      const status = document.createElement("p");
+      status.className = "history-status";
+      status.textContent = booking.status || "Demo request — not confirmed";
+      const details = document.createElement("dl");
+      [
+        ["Reference", booking.id],
+        ["Guest", booking.name],
+        ["Stay", formatDate(booking.checkin) + " – " + formatDate(booking.checkout)],
+        ["Guests", String(booking.guests)],
+        ["Nights", String(booking.nights)],
+        ["Estimated total", formatMoney(booking.total)]
+      ].forEach(function (pair) {
+        const wrapper = document.createElement("div");
+        const term = document.createElement("dt");
+        const value = document.createElement("dd");
+        term.textContent = pair[0];
+        value.textContent = pair[1];
+        wrapper.append(term, value);
+        details.appendChild(wrapper);
+      });
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "button button-outline history-delete";
+      removeButton.textContent = "Delete this request";
+      removeButton.dataset.bookingId = booking.id;
+      card.append(heading, status, details, removeButton);
+      historyList.appendChild(card);
+    });
+  }
+  historyList.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-booking-id]");
+    if (!button) return;
+    const remaining = readBookings().filter(function (item) { return item.id !== button.dataset.bookingId; });
+    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(remaining));
+    renderBookingHistory();
+  });
+  if (clearButton) {
+    clearButton.addEventListener("click", function () {
+      if (window.confirm("Delete all demo booking requests saved in this browser?")) {
+        localStorage.removeItem(BOOKING_STORAGE_KEY);
+        renderBookingHistory();
+      }
+    });
+  }
+  renderBookingHistory();
+}
+
+
+// Phase 10: local demo admin dashboard (not a secure production admin system).
+const adminList = document.querySelector("#admin-booking-list");
+if (adminList) {
+  const searchInput = document.querySelector("#admin-search");
+  const filterInput = document.querySelector("#admin-filter");
+  const emptyOutput = document.querySelector("#admin-empty");
+  const countOutput = document.querySelector("#admin-result-count");
+
+  function adminMoney(amount) {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency", currency: "INR", maximumFractionDigits: 0
+    }).format(Number(amount) || 0);
+  }
+
+  function updateAdminStats(bookings) {
+    const reviewed = bookings.filter(function (item) { return item.adminStatus === "reviewed"; }).length;
+    const totalValue = bookings.reduce(function (sum, item) { return sum + (Number(item.total) || 0); }, 0);
+    document.querySelector("#admin-total").textContent = String(bookings.length);
+    document.querySelector("#admin-new").textContent = String(bookings.length - reviewed);
+    document.querySelector("#admin-reviewed").textContent = String(reviewed);
+    document.querySelector("#admin-value").textContent = adminMoney(totalValue);
+  }
+
+  function makeAdminDetail(label, value) {
+    const wrapper = document.createElement("div");
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    wrapper.append(term, description);
+    return wrapper;
+  }
+
+  function renderAdminDashboard() {
+    const bookings = readBookings();
+    updateAdminStats(bookings);
+    const query = (searchInput.value || "").trim().toLowerCase();
+    const filter = filterInput.value;
+    const filtered = bookings.filter(function (booking) {
+      const reviewed = booking.adminStatus === "reviewed";
+      const matchesFilter = filter === "all" || (filter === "reviewed" ? reviewed : !reviewed);
+      const searchable = [booking.id, booking.name, booking.email, booking.room, booking.phone].join(" ").toLowerCase();
+      return matchesFilter && searchable.includes(query);
+    });
+
+    adminList.textContent = "";
+    countOutput.textContent = filtered.length + (filtered.length === 1 ? " request shown" : " requests shown");
+    emptyOutput.hidden = filtered.length > 0;
+
+    filtered.forEach(function (booking) {
+      const card = document.createElement("article");
+      card.className = "admin-booking-card";
+
+      const top = document.createElement("div");
+      top.className = "admin-card-top";
+      const heading = document.createElement("h3");
+      heading.textContent = booking.room + " — " + (booking.name || "Guest");
+      const status = document.createElement("span");
+      status.className = "admin-status " + (booking.adminStatus === "reviewed" ? "is-reviewed" : "is-new");
+      status.textContent = booking.adminStatus === "reviewed" ? "Reviewed (demo)" : "New (demo)";
+      top.append(heading, status);
+
+      const details = document.createElement("dl");
+      details.className = "admin-details";
+      [
+        ["Reference", booking.id],
+        ["Email", booking.email || "Not provided"],
+        ["Phone", booking.phone || "Not provided"],
+        ["Stay", formatDate(booking.checkin) + " – " + formatDate(booking.checkout)],
+        ["Guests", String(booking.guests || "—")],
+        ["Nights", String(booking.nights || "—")],
+        ["Estimated total", adminMoney(booking.total)]
+      ].forEach(function (pair) { details.appendChild(makeAdminDetail(pair[0], pair[1])); });
+
+      const actions = document.createElement("div");
+      actions.className = "admin-card-actions";
+      const reviewButton = document.createElement("button");
+      reviewButton.type = "button";
+      reviewButton.className = "button button-outline";
+      reviewButton.dataset.adminAction = "review";
+      reviewButton.dataset.bookingId = booking.id;
+      reviewButton.textContent = booking.adminStatus === "reviewed" ? "Mark as new" : "Mark reviewed";
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "button button-danger";
+      deleteButton.dataset.adminAction = "delete";
+      deleteButton.dataset.bookingId = booking.id;
+      deleteButton.textContent = "Delete request";
+      actions.append(reviewButton, deleteButton);
+
+      card.append(top, details, actions);
+      adminList.appendChild(card);
+    });
+  }
+
+  adminList.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-admin-action]");
+    if (!button) return;
+    const id = button.dataset.bookingId;
+    const bookings = readBookings();
+    const target = bookings.find(function (item) { return item.id === id; });
+    if (!target) return;
+
+    if (button.dataset.adminAction === "review") {
+      target.adminStatus = target.adminStatus === "reviewed" ? "new" : "reviewed";
+    } else if (button.dataset.adminAction === "delete") {
+      if (!window.confirm("Delete this demo request from this browser?")) return;
+      const remaining = bookings.filter(function (item) { return item.id !== id; });
+      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(remaining));
+      renderAdminDashboard();
+      return;
+    }
+    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    renderAdminDashboard();
   });
 
-  updateBookingEstimate();
+  searchInput.addEventListener("input", renderAdminDashboard);
+  filterInput.addEventListener("change", renderAdminDashboard);
+  document.querySelector("#admin-refresh").addEventListener("click", renderAdminDashboard);
+  renderAdminDashboard();
 }
