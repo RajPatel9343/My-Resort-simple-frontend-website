@@ -3,18 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
-      crossorigin="anonymous"
-    />
-    <script
-      type="module"
-      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
-      crossorigin="anonymous"
-    ></script>
     <title>Our Rooms | My Resort</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -39,72 +27,119 @@
       </nav>
     </header>
     <main>
-      <section class="page-banner">
+      <section class="page-banner rooms-banner">
         <p class="eyebrow">FIND YOUR SPACE</p>
-        <h1>Rooms & Suites</h1>
-        <p>Choose the stay that feels right for you.</p>
+        <h1>Rooms &amp; Suites</h1>
+        <p>Thoughtfully designed spaces for a comfortable and memorable stay.</p>
       </section>
 
-      
-      
-      <section class="section">
+      <section class="section rooms-intro">
+        <p class="eyebrow">STAY YOUR WAY</p>
+        <h2>Find the room that feels like yours</h2>
+        <p class="section-copy">Whether you are planning a peaceful break or a family getaway, explore our room options and choose the space that suits your stay.</p>
+      </section>
+
+      <section class="section pale room-list-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OUR ACCOMMODATION</p>
+            <h2>Choose your room</h2>
+          </div>
+          <p class="rooms-price-note">Prices are per room, per night.</p>
+        </div>
+
         <div class="cards room-list">
-          <article class="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
-              alt="Small room"
-            />
+          <article class="room-card room-detail-card">
+            <div class="room-image-wrap">
+              <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85" alt="Comfortable small resort room with a neatly made bed" loading="lazy" />
+              <span class="room-tag">Comfort stay</span>
+            </div>
             <div class="card-body">
+              <p class="room-kicker">IDEAL FOR COUPLES</p>
               <h3>Small Room</h3>
-              <p>Queen bed · 2 guests · Garden view</p>
-              <p>A comfortable room for a relaxing break.</p>
+              <p class="room-meta">Queen bed <span>•</span> Up to 2 guests <span>•</span> Garden view</p>
+              <p>A comfortable, welcoming room for a peaceful and relaxing break.</p>
+              <ul class="room-features">
+                <li>Comfortable queen bed</li>
+                <li>Private bathroom</li>
+                <li>Air conditioning</li>
+              </ul>
               <div class="card-bottom">
-                <strong>₹3,500 <small>/ night</small></strong
-                ><a href="booking.html#booking-form">Select room</a>
+                <strong>₹3,500 <small>/ night</small></strong>
+                <a class="room-book-link" href="booking.html#booking-form">Select room <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
-          <article class="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
-              alt="Big Room"
-            />
+
+          <article class="room-card room-detail-card">
+            <div class="room-image-wrap">
+              <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85" alt="Spacious big resort room with elegant interior" loading="lazy" />
+              <span class="room-tag">Extra comfort</span>
+            </div>
             <div class="card-body">
+              <p class="room-kicker">A LITTLE MORE SPACE</p>
               <h3>Big Room</h3>
-              <p>King bed · 2 guests · Pool view</p>
-              <p>
-                Enjoy extra living space, a lounge corner and a refreshing pool
-                view.
-              </p>
+              <p class="room-meta">King bed <span>•</span> Up to 2 guests <span>•</span> Pool view</p>
+              <p>Enjoy extra living space, a lounge corner and a refreshing pool view.</p>
+              <ul class="room-features">
+                <li>King-size bed</li>
+                <li>Relaxing lounge corner</li>
+                <li>Private bathroom</li>
+              </ul>
               <div class="card-bottom">
-                <strong>₹5,000 <small>/ night</small></strong
-                ><a href="booking.html#booking-form">Select room</a>
+                <strong>₹5,000 <small>/ night</small></strong>
+                <a class="room-book-link" href="booking.html#booking-form">Select room <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
-          <article class="room-card">
-            <img
-              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85"
-              alt="Large room"
-            />
+
+          <article class="room-card room-detail-card">
+            <div class="room-image-wrap">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=85" alt="Large family resort room with spacious interior" loading="lazy" />
+              <span class="room-tag">Family choice</span>
+            </div>
             <div class="card-body">
+              <p class="room-kicker">MADE FOR TOGETHERNESS</p>
               <h3>Large Room</h3>
-              <p>2 bedrooms · 4 guests · Private patio</p>
-              <p>
-                A spacious option for families, with room to spend time
-                together.
-              </p>
+              <p class="room-meta">2 bedrooms <span>•</span> Up to 4 guests <span>•</span> Private patio</p>
+              <p>A spacious option for families, with room to spend quality time together.</p>
+              <ul class="room-features">
+                <li>Two separate bedrooms</li>
+                <li>Space for up to four guests</li>
+                <li>Private patio</li>
+              </ul>
               <div class="card-bottom">
-                <strong>₹7,500 <small>/ night</small></strong
-                ><a href="booking.html#booking-form">Select room</a>
+                <strong>₹7,500 <small>/ night</small></strong>
+                <a class="room-book-link" href="booking.html#booking-form">Select room <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
         </div>
+        <p class="room-details-note">Room features shown here are illustrative website content. Please confirm facilities and availability with the resort before booking.</p>
       </section>
-      
+
+      <section class="section room-why-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A COMFORTABLE STAY</p>
+            <h2>Room details, made simple</h2>
+          </div>
+        </div>
+        <div class="room-benefits">
+          <article><span class="room-benefit-icon" aria-hidden="true">✦</span><h3>Choose with confidence</h3><p>Compare room size, guest capacity and starting prices before making your selection.</p></article>
+          <article><span class="room-benefit-icon" aria-hidden="true">⌂</span><h3>Made for your stay</h3><p>Find a room suited to a quiet couple's break or a family getaway.</p></article>
+          <article><span class="room-benefit-icon" aria-hidden="true">✓</span><h3>Simple booking</h3><p>Continue to the booking page to share your preferred dates and guest details.</p></article>
+        </div>
+      </section>
+
+      <section class="cta room-cta">
+        <p class="eyebrow">READY FOR A BREAK?</p>
+        <h2>Your relaxing stay starts here.</h2>
+        <p>Choose your room and send us your booking request.</p>
+        <a class="button button-light" href="booking.html#booking-form">Book your room</a>
+      </section>
     </main>
-    
+
    <footer class="site-footer">
       <div class="footer-container">
         <div class="footer-box">
