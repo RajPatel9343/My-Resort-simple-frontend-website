@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Booking | My Resort</title>
+  <title>Book Your Stay | My Resort</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,6 +18,7 @@
   <nav id="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="rooms.html">Our Rooms</a>
+    <a href="facilities.html">Facilities</a>
     <a href="booking.html" class="active" aria-current="page">Booking</a>
     <a href="about.html">About Us</a>
     <a href="contact.html">Contact Us</a>
@@ -28,20 +29,35 @@
 <main>
 <section class="page-banner"><p class="eyebrow">BOOK YOUR GETAWAY</p><h1>Make a reservation</h1><p>Choose your room and share your stay details.</p></section>
 <section class="section booking-layout" id="booking-form">
-  <div class="booking-info"><p class="eyebrow">A STAY TO LOOK FORWARD TO</p><h2>Your time to unwind.</h2>
-    <p>Complete the form to send your booking request. Our team can confirm availability and payment details with you.</p>
+  <div class="booking-info">
+    <p class="eyebrow">A STAY TO LOOK FORWARD TO</p>
+    <h2>Your time to unwind.</h2>
+    <p>Choose your room and dates to see an estimated stay total before sending your booking request.</p>
     <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=85" alt="Resort swimming pool" />
+    <div class="booking-note"><strong>Booking information</strong><p>This website currently demonstrates a booking request. Your request is not a confirmed reservation, and no payment is collected here.</p></div>
   </div>
-  <form class="booking-form" action="#" method="get">
-    <h2>Booking details</h2>
-    <label for="fullname">Full name</label><input id="fullname" name="fullname" type="text" placeholder="Enter your name" required />
-    <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required />
-    <label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" required />
-    <label for="room">Select a room</label><select id="room" name="room" required><option value="">Choose a room</option><option>Small Room — ₹3,500 / night</option><option>Big Room — ₹5,000 / night</option><option>Large Room — ₹7,500 / night</option></select>
-    <div class="form-row"><div><label for="checkin">Check-in</label><input id="checkin" name="checkin" type="date" required /></div><div><label for="checkout">Check-out</label><input id="checkout" name="checkout" type="date" required /></div></div>
-    <label for="guests">Number of guests</label><select id="guests" name="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
-    <label for="requests">Special requests</label><textarea id="requests" name="requests" rows="4" placeholder="Any preferences? (optional)"></textarea>
-    <button class="button form-button" type="submit">Submit Booking Request</button>
+  <form class="booking-form" id="resort-booking-form">
+    <h2>Guest and stay details</h2>
+    <div class="form-group"><label for="fullname">Full name</label><input id="fullname" name="fullname" type="text" placeholder="Enter your full name" autocomplete="name" required minlength="2" /></div>
+    <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+    <div class="form-group"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" required pattern="[0-9+()\-\s]{7,20}" title="Enter a valid phone number" /></div>
+    <div class="form-group"><label for="room">Select a room</label><select id="room" name="room" required><option value="">Choose a room</option><option value="small" data-price="3500">Small Room — ₹3,500 / night</option><option value="big" data-price="5000">Big Room — ₹5,000 / night</option><option value="large" data-price="7500">Large Room — ₹7,500 / night</option></select></div>
+    <div class="form-row">
+      <div class="form-group"><label for="checkin">Check-in date</label><input id="checkin" name="checkin" type="date" required /></div>
+      <div class="form-group"><label for="checkout">Check-out date</label><input id="checkout" name="checkout" type="date" required /></div>
+    </div>
+    <div class="form-group"><label for="guests">Number of guests</label><select id="guests" name="guests" required><option value="1">1 Guest</option><option value="2" selected>2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option></select></div>
+    <div class="form-group"><label for="requests">Special requests <span class="optional-label">(optional)</span></label><textarea id="requests" name="requests" rows="3" placeholder="Any preferences? (optional)"></textarea></div>
+    <aside class="booking-summary" aria-live="polite" aria-atomic="true">
+      <h3>Your booking estimate</h3>
+      <div><span>Room rate</span><strong id="summary-rate">Select a room</strong></div>
+      <div><span>Number of nights</span><strong id="summary-nights">—</strong></div>
+      <div class="summary-total"><span>Estimated total</span><strong id="summary-total">₹0</strong></div>
+      <p id="summary-message">Choose a room and valid dates to calculate your estimate.</p>
+    </aside>
+    <button class="button form-button" type="submit">Send Booking Request</button>
+    <p class="form-footnote">Demo only: this form does not process payments or confirm room availability.</p>
+    <p class="booking-feedback" id="booking-feedback" role="status" aria-live="polite"></p>
   </form>
 </section>
 </main>

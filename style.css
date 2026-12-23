@@ -1269,3 +1269,20 @@ footer small {
 @media (max-width: 900px) { .facilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .facilities-grid { grid-template-columns: 1fr; } .facility-card > img { height: 220px; } .facilities-cta-link { display: block; margin: 18px 0 0; } }
 @media (prefers-reduced-motion: reduce) { .facility-card { transition: none; } .facility-card:hover { transform: none; } }
+
+
+/* PHASE 8: improved booking form and live estimate */
+.booking-form .form-group { margin-bottom: 15px; }
+.booking-form .form-group label { margin-top: 0; }
+.booking-form .optional-label { color: var(--muted); font-weight: 400; }
+.booking-form .form-row { gap: 14px; }
+.booking-summary { margin-top: 24px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #f4f8fb; }
+.booking-summary h3 { margin: 0 0 15px; color: var(--navy); font-size: 19px; }
+.booking-summary > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; color: var(--muted); border-bottom: 1px solid #dce7ef; }
+.booking-summary > div strong { color: var(--ink); text-align: right; }
+.booking-summary .summary-total { margin-top: 5px; border-bottom: 0; font-size: 17px; }
+.booking-summary .summary-total strong { color: var(--navy); font-size: 21px; }
+.booking-summary p { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.booking-feedback { display: none; margin-top: 16px; padding: 14px; border-left: 4px solid #2d7b58; background: #edf8f1; color: #20583d; font-size: 14px; line-height: 1.6; }
+.booking-feedback.is-visible { display: block; }
+@media (max-width: 700px) { .booking-form { padding: 22px; } .booking-form .form-row { grid-template-columns: 1fr; gap: 0; } .booking-summary > div { font-size: 14px; } }
