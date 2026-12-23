@@ -1204,3 +1204,47 @@ footer small {
   .room-detail-card:hover .room-image-wrap img,
   .room-book-link:hover { transform: none; }
 }
+
+
+/* Phase 6: Individual room detail pages */
+.room-details-link {
+  display: inline-block;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 9px 0;
+  border-bottom: 1px solid currentColor;
+}
+.room-details-link:hover { color: dodgerblue; }
+.individual-room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.individual-room-image img {
+  display: block; width: 100%; min-height: 340px; max-height: 520px;
+  object-fit: cover; border-radius: 18px;
+}
+.individual-room-content h2 { color: var(--navy); margin: 8px 0 14px; }
+.individual-room-content > p:not(.eyebrow):not(.individual-room-price) { color: var(--muted); line-height: 1.8; }
+.individual-room-price { margin: 22px 0; color: var(--muted); }
+.individual-room-price strong { color: var(--navy); font-size: 30px; }
+.individual-room-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 26px; }
+.individual-room-facts div { background: var(--pale, #f2f7fc); border-radius: 10px; padding: 13px; }
+.individual-room-facts span, .individual-room-facts strong { display: block; }
+.individual-room-facts span { color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+.individual-room-facts strong { color: var(--navy); font-size: 14px; }
+.room-back-link { display: inline-block; margin-left: 16px; color: var(--navy); font-weight: 600; text-decoration: none; }
+.individual-room-features-section h2 { color: var(--navy); margin: 8px 0 22px; }
+.individual-room-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; padding-left: 20px; color: var(--muted); line-height: 1.7; }
+.individual-room-features li::marker { color: dodgerblue; }
+@media (max-width: 760px) {
+  .individual-room-layout { grid-template-columns: 1fr; }
+  .individual-room-image img { min-height: 240px; }
+  .individual-room-facts { grid-template-columns: 1fr; }
+  .individual-room-features { grid-template-columns: 1fr; }
+  .room-back-link { margin: 16px 0 0; display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .room-details-link { transition: none; } }
