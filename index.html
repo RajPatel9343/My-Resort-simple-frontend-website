@@ -3,275 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
-      crossorigin="anonymous"
-    />
-    <script
-      type="module"
-      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
-      crossorigin="anonymous"
-    ></script>
-    <title>Gallery | My Resort</title>
+    <meta name="description" content="Discover My Resort, explore comfortable rooms and plan a relaxing stay." />
+    <title>Home | My Resort</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-   <header class="site-header">
-      <a class="brand" href="index.html">
-        <img src="images/logo-mark.png" alt="" width="260" height="119" />
-        <span class="logo">My <span>Resort</span></span>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="My Resort home">
+        <img src="My Resort Tropical Escape Logo(1).webp" alt="My Resort logo" />
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
         Menu
       </button>
-      <nav id="main-nav" aria-label="Main">
-          <a href="index.html">Home</a>
-          <a href="rooms.html">Our Rooms</a>
-          <a href="booking.html">Booking</a>
-          <a href="about.html">About Us</a>
-          <a href="contact.html">Contact Us</a>
-          <a href="gallery.html" class="active" aria-current="page">Gallery</a>
-          <a href="review.html">Reviews</a>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="rooms.html">Our Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="review.html">Reviews</a>
       </nav>
     </header>
 
     <main>
-      <section class="section">
+      <section class="home-hero">
+        <div class="home-hero-content">
+          <p class="eyebrow">WELCOME TO MY RESORT</p>
+          <h1>Make room for<br />a little relaxation.</h1>
+          <p class="hero-description">A comfortable place to pause, recharge and make memories worth keeping.</p>
+          <div class="hero-actions">
+            <a class="button" href="booking.html">Book Your Stay</a>
+            <a class="hero-secondary-link" href="rooms.html">Explore Our Rooms <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="hero-note-line"></span> YOUR TIME AWAY STARTS HERE</div>
+        </div>
+        <div class="hero-caption"><span>MY RESORT</span><span>RELAX · ENJOY · MAKE MEMORIES</span></div>
+      </section>
+
+      <section class="home-welcome section">
+        <div class="welcome-mark" aria-hidden="true">✦</div>
+        <p class="eyebrow">A PLACE TO UNWIND</p>
+        <h2>Leave the everyday behind.</h2>
+        <p class="section-copy">Whether you are planning a quiet break or time away with family, My Resort is a place to slow down and enjoy the moment.</p>
+      </section>
+
+      <section class="section pale home-rooms">
         <div class="section-heading">
-          <div>
-            <p class="eyebrow">GALLERY</p>
-            <p class="eyebrow">Take a Look</p>
-          </div>
+          <div><p class="eyebrow">FIND YOUR SPACE</p><h2>Rooms made for comfort</h2></div>
+          <a class="home-outline-link" href="rooms.html">View all rooms <span aria-hidden="true">→</span></a>
         </div>
-
-        <div>
-          <div
-            id="carouselPeek"
-            class="carousel slide"
-            data-bs-ends="stop"
-            style="
-              --bs-carousel-items-peek: 3rem;
-              --bs-carousel-items-gap: 1rem;
-              height: 450px;
-              
-            "
-          >
-            <div class="d-flex justify-content-between align-items-center background-size: 100% 100%;">
-              
-              <div>
-                <button
-                  class="btn-icon btn-sm"
-                  type="button"
-                  data-bs-target="#carouselPeek"
-                  data-bs-slide="prev"
-                  style="--bs-carousel-control-icon-width: 1rem"
-                >
-                  <span class="carousel-icon-prev" aria-hidden="true"></span>
-                  <span class="visually-hidden">Previous</span>
-                </button>
-                <button
-                  class="btn-icon btn-sm"
-                  type="button"
-                  data-bs-target="#carouselPeek"
-                  data-bs-slide="next"
-                  style="--bs-carousel-control-icon-width: 1rem"
-                >
-                  <span class="carousel-icon-next" aria-hidden="true"></span>
-                  <span class="visually-hidden">Next</span>
-                </button>
-              </div>
-            </div>
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img
-                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=85"
-                  class="d-block w-100 rounded-5"
-                  alt="..."
-                  style="height: 400px; "
-                />
-              </div>
-              <div class="carousel-item">
-                <img
-                  src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1100&q=85"
-                  class="d-block w-100 rounded-5"
-                  alt="..."
-                  style="height: 400px;"
-                />
-              </div>
-              <div class="carousel-item">
-                <img
-                  src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1100&q=85"
-                  class="d-block w-100 rounded-5"
-                  alt="..."
-                  style="height: 400px;"
-                />
-              </div>
-              <div class="carousel-item">
-                <img
-                  src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1100&q=85"
-                  class="d-block w-100 rounded-5"
-                  alt="..."
-                  style="height: 400px;"
-                />
-              </div>
-              <div class="carousel-item">
-                <img
-                  src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1100&q=85"
-                  class="d-block w-100 rounded-5"
-                  alt="..."
-                  style="height: 400px; ;
-                  "
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style="height: 50px;">
-
-        </div>
-
-        <div class="gallery-carousel">
-          <a
-            href="#gallery-two"
-            class="carousel-arrow next"
-            aria-label="Next gallery images"
-            >→</a
-          >
-          <a
-            href="#gallery-one"
-            class="carousel-arrow prev"
-            aria-label="Previous gallery images"
-            >←</a
-          >
-          <div class="gallery-track" id="gallery-one">
-            <img
-              src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1100&q=85"
-              alt="Resort swimming pool"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1100&q=85"
-              alt="Blue pool beside palm trees"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1100&q=85"
-              alt="Resort lounge area"
-            />
-          </div>
-          <div class="gallery-track second-track" id="gallery-two">
-            <img
-              src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1100&q=85"
-              alt="Tropical resort exterior"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1100&q=85"
-              alt="Resort bedroom"
-            />
-            <img
-              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=85"
-              alt="Resort swimming pool"
-            />
-          </div>
+        <div class="cards">
+          <article class="room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Comfortable small resort room" loading="lazy" />
+            <div class="card-body"><p class="home-card-kicker">SIMPLE COMFORT</p><h3>Small Room</h3><p>A welcoming space for a comfortable, restful stay.</p><div class="card-bottom"><strong>₹3,500 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+          </article>
+          <article class="room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Spacious and elegant resort room" loading="lazy" />
+            <div class="card-body"><p class="home-card-kicker">MORE ROOM TO RELAX</p><h3>Big Room</h3><p>Extra space to settle in and enjoy your getaway.</p><div class="card-bottom"><strong>₹5,000 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+          </article>
+          <article class="room-card home-room-card">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85" alt="Large resort room with a view" loading="lazy" />
+            <div class="card-body"><p class="home-card-kicker">SPACE FOR EVERYONE</p><h3>Large Room</h3><p>A spacious option for families and group stays.</p><div class="card-bottom"><strong>₹7,500 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+          </article>
         </div>
       </section>
+
+      <section class="home-experience section">
+        <div class="experience-image-wrap"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1100&q=85" alt="Resort pool surrounded by tropical greenery" loading="lazy" /><span class="image-label">A MOMENT OF CALM</span></div>
+        <div class="experience-copy"><p class="eyebrow">THE MY RESORT FEELING</p><h2>More than a place to stay.</h2><p class="section-copy">From the first welcome to the little details of your visit, we want your time away to feel easy and memorable.</p><ul class="experience-points"><li><span>01</span> A comfortable space to relax</li><li><span>02</span> Room options for different stays</li><li><span>03</span> Simple booking and helpful information</li></ul><a class="button" href="about.html">Discover My Resort</a></div>
+      </section>
+
+      <section class="home-gallery section pale">
+        <div class="section-heading"><div><p class="eyebrow">A GLIMPSE OF THE GETAWAY</p><h2>Take a look around</h2></div><a class="home-outline-link" href="gallery.html">Visit the gallery <span aria-hidden="true">→</span></a></div>
+        <div class="home-gallery-grid">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85" alt="Tropical resort exterior" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=85" alt="Blue swimming pool" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=800&q=85" alt="Relaxing resort lounge" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="home-cta"><p class="eyebrow">YOUR BREAK IS CALLING</p><h2>Ready to make a memory?</h2><p>Explore the rooms and plan your next stay at My Resort.</p><a class="button button-light" href="booking.html">Plan Your Stay <span aria-hidden="true">→</span></a></section>
     </main>
 
-   <footer class="site-footer">
+    <footer class="site-footer">
       <div class="footer-container">
-        <div class="footer-box">
-          <a class="footer-logo" href="index.html"> My <span>Resort</span> </a>
-          <p>Relax, enjoy and make memories.</p>
-        </div>
-        <div class="footer-box">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="rooms.html">Our Rooms</a></li>
-            <li><a href="booking.html">Booking</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="review.html">Reviews</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-box">
-          <h3>Contact Us</h3>
-          <p>Email: myresort@gmail.com</p>
-          <p>Phone: +91 12345 67890</p>
-          <p>Address: Indore, Madhya Pradesh, India</p>
-          <p>Opening Hours: 24/7</p>
-        </div>
-        <div class="footer-box team-box">
-          <h3>Our Team</h3>
-
-          <div class="team-member">
-            <p><strong>Raj Patel</strong></p>
-            <a href="https://github.com/RajPatel9343" target="_blank">GitHub</a>
-            |
-            <a
-              href="https://www.linkedin.com/in/raj-patel-625a8938a/"
-              target="_blank"
-              >LinkedIn</a
-            >
-          </div>
-
-          <div class="team-member">
-            <p><strong>Priyanka Yadav</strong></p>
-            <a
-              href="https://github.com/0832cs251245priyanka-design"
-              target="_blank"
-              >GitHub</a
-            >
-            |
-            <a
-              href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/"
-              target="_blank"
-              >LinkedIn</a
-            >
-          </div>
-
-          <div class="team-member">
-            <p><strong>Purnima Patidar</strong></p>
-            <a href="https://github.com/0832cs251248purnima-rgb" target="_blank"
-              >GitHub</a
-            >
-            |
-            <a
-              href="https://www.linkedin.com/in/purnima-patidar-2a3497445/"
-              target="_blank"
-              >LinkedIn</a
-            >
-          </div>
-
-          <div class="team-member">
-            <p><strong>Raja Dhangar</strong></p>
-            <a href="https://github.com/0832cs251251raja-prog" target="_blank"
-              >GitHub</a
-            >
-            |
-            <a href="#" target="_blank">LinkedIn</a>
-          </div>
-        </div>
+        <div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div>
+        <div class="footer-box"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li><li><a href="booking.html">Booking</a></li><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="review.html">Reviews</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Address: Indore, Madhya Pradesh, India</p><p>Opening Hours: 24/7</p></div>
+        <div class="footer-box team-box"><h3>Our Team</h3><div class="team-member"><p><strong>Raj Patel</strong></p><a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Priyanka Yadav</strong></p><a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Purnima Patidar</strong></p><a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Raja Dhangar</strong></p><a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 Copyright.</p>
-        <div>
-          <a
-            href="index.html"
-            style="
-              background-color: #007bff;
-              color: white;
-              padding: 10px 20px;
-              text-decoration: none;
-              border-radius: 5px;
-            "
-            >Home</a
-          >
-        </div>
-      </div>
+      <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><div><a href="index.html">Home</a></div></div>
     </footer>
     <script src="script.js"></script>
   </body>
