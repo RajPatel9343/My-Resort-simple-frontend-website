@@ -20,36 +20,24 @@
   </head>
   <body>
     <header class="site-header">
-  <a href="index.html"
-     style="
-       display: flex;
-       align-items: center;
-       text-decoration: none;
-       margin-right: 25px;
-     ">
-    <img
-      src="My Resort Tropical Escape Logo.png"
-      alt="My Resort Logo"
-      style="
-        width: 125px;
-        height: 70px;
-        object-fit: contain;
-        display: block;
-      "
-    />
-  </a>
-  <a class="logo" href="index.html">My <span>Resort</span></a>
-
-  <nav>
-    <a class="home" href="index.html">Home</a>
-    <a href="rooms.html">Our Rooms</a>
-    <a href="booking.html">Booking</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="review.html">Reviews</a>
-  </nav>
-</header>
+      <a class="brand" href="index.html">
+        <img src="images/logo-mark.png" alt="" width="260" height="119" />
+        <span class="logo">My <span>Resort</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav id="main-nav" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="rooms.html" class="active" aria-current="page">Our Rooms</a>
+          <a href="booking.html">Booking</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="review.html">Reviews</a>
+      </nav>
+    </header>
     <main>
       <section class="page-banner">
         <p class="eyebrow">FIND YOUR SPACE</p>
@@ -211,5 +199,6 @@
         </div>
       </div>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
