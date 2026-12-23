@@ -1248,3 +1248,24 @@ footer small {
   .room-back-link { margin: 16px 0 0; display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .room-details-link { transition: none; } }
+
+/* Phase 7: Facilities page */
+.facilities-banner { background: linear-gradient(120deg, rgba(8, 31, 58, .88), rgba(14, 74, 126, .72)), url("https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1800&q=85") center/cover; }
+.facilities-intro { text-align: center; }
+.facilities-intro .section-copy { max-width: 720px; margin: 0 auto; }
+.facilities-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.facility-card { overflow: hidden; background: #fff; border: 1px solid rgba(20, 55, 90, .09); border-radius: 16px; box-shadow: 0 8px 24px rgba(13, 42, 72, .06); transition: transform .25s ease, box-shadow .25s ease; }
+.facility-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(13, 42, 72, .13); }
+.facility-card > img { display: block; width: 100%; height: 210px; object-fit: cover; }
+.facility-card-content { padding: 22px; }
+.facility-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 12px; border-radius: 50%; background: #eaf3ff; color: #0878dc; font-size: 21px; font-weight: 700; }
+.facility-card h2 { margin: 0 0 9px; color: var(--navy, #12345a); font-size: 20px; }
+.facility-card p { margin: 0; color: var(--muted, #66788a); line-height: 1.7; font-size: 14px; }
+.facilities-disclaimer { margin: 24px 0 0; color: var(--muted, #66788a); font-size: 13px; line-height: 1.6; }
+.facilities-cta { padding: 70px 24px; text-align: center; color: #fff; background: linear-gradient(120deg, #102f50, #0878dc); }
+.facilities-cta h2 { margin: 8px 0 12px; color: #fff; }
+.facilities-cta > p:not(.eyebrow) { color: #e3efff; margin-bottom: 24px; }
+.facilities-cta-link { display: inline-block; margin-left: 18px; color: #fff; font-weight: 600; text-decoration: none; }
+@media (max-width: 900px) { .facilities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .facilities-grid { grid-template-columns: 1fr; } .facility-card > img { height: 220px; } .facilities-cta-link { display: block; margin: 18px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .facility-card { transition: none; } .facility-card:hover { transform: none; } }
