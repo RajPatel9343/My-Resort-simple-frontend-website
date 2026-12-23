@@ -767,7 +767,7 @@ footer small {
 }
 
 
-/* REVIEW CTA */
+
 
 .review-cta {
   background: #172b3a;
@@ -794,9 +794,6 @@ footer small {
   padding: 12px 25px;
   border-radius: 7px;
 }
-
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 700px) {
 
