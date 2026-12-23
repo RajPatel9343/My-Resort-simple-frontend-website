@@ -7,69 +7,94 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-   <header class="site-header">
-  <a href="index.html"
-     style="
-       display: flex;
-       align-items: center;
-       text-decoration: none;
-       margin-right: 25px;
-     ">
-    <img
-      src="My Resort Tropical Escape Logo.png"
-      alt="My Resort Logo"
-      style="
-        width: 125px;
-        height: 70px;
-        object-fit: contain;
-        display: block;
-      "
-    />
-  </a>
-  <a class="logo" href="index.html">My <span>Resort</span></a>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="My Resort Tropical Escape Logo(1).webp" alt="My Resort logo" />
+        <span class="logo">My <span>Resort</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        Menu
+      </button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Our Rooms</a>
+        <a href="booking.html">Booking</a>
+        <a href="about.html" class="active" aria-current="page">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="review.html">Reviews</a>
+      </nav>
+    </header>
 
-  <nav>
-    <a class="home" href="index.html">Home</a>
-    <a href="rooms.html">Our Rooms</a>
-    <a href="booking.html">Booking</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="review.html">Reviews</a>
-  </nav>
-</header>
     <main>
       <section class="page-banner">
-        <p class="eyebrow">OUR STORY</p>
-        <h1>Welcome to My Resort</h1>
-        <p>A peaceful place to pause, recharge and reconnect.</p>
+        <p class="eyebrow">GET TO KNOW US</p>
+        <h1>About My Resort</h1>
+        <p>A welcoming place to relax, enjoy and make memories.</p>
       </section>
+
       <section class="section split-section">
         <img
-          src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1100&q=85"
-          alt="Resort surrounded by greenery"
+          src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85"
+          alt="Swimming pool and tropical surroundings at a resort"
         />
         <div>
-          <p class="eyebrow">A WARM WELCOME</p>
-          <h2>Hospitality with a little extra heart.</h2>
+          <p class="eyebrow">OUR STORY</p>
+          <h2>Welcome to My Resort</h2>
           <p>
-            My Resort is designed around a simple idea: a good holiday should
-            feel easy. From welcoming spaces to comfortable rooms, we want every
-            guest to feel at home.
+            My Resort is designed as a comfortable place to take a break from
+            everyday routines. Whether you are planning a short getaway, a
+            family trip or a special occasion, our goal is to make your stay
+            relaxing and memorable.
           </p>
           <p>
-            Spend your days enjoying the surroundings, sharing a meal or simply
-            taking time for yourself.
+            We believe a good stay is about more than a room. It is about a
+            welcoming atmosphere, thoughtful service and spaces where guests
+            can spend quality time.
           </p>
-          <a class="button" href="rooms.html">Explore our rooms</a>
+          <a class="button" href="rooms.html">Explore Our Rooms</a>
         </div>
       </section>
-      
+
+      <section class="section pale">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE MY RESORT EXPERIENCE</p>
+            <h2>What makes a stay special</h2>
+          </div>
+        </div>
+        <div class="values">
+          <article>
+            <h3>Comfortable Stay</h3>
+            <p>Room options designed to make it easy to rest and recharge.</p>
+          </article>
+          <article>
+            <h3>Relaxing Atmosphere</h3>
+            <p>A calm setting for breaks, celebrations and time together.</p>
+          </article>
+          <article>
+            <h3>Helpful Service</h3>
+            <p>Clear information and support throughout your booking journey.</p>
+          </article>
+          <article>
+            <h3>Memorable Moments</h3>
+            <p>A welcoming place to make your next trip meaningful.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta">
+        <p class="eyebrow">PLAN YOUR GETAWAY</p>
+        <h2>Your relaxing stay starts here.</h2>
+        <a class="button button-light" href="booking.html">Book Your Room</a>
+      </section>
     </main>
+
     <footer class="site-footer">
       <div class="footer-container">
         <div class="footer-box">
-          <a class="footer-logo" href="index.html"> My <span>Resort</span> </a>
+          <a class="footer-logo" href="index.html">My <span>Resort</span></a>
           <p>Relax, enjoy and make memories.</p>
         </div>
         <div class="footer-box">
@@ -93,72 +118,33 @@
         </div>
         <div class="footer-box team-box">
           <h3>Our Team</h3>
-
           <div class="team-member">
             <p><strong>Raj Patel</strong></p>
-            <a href="https://github.com/RajPatel9343" target="_blank">GitHub</a>
-            |
-            <a
-              href="https://www.linkedin.com/in/raj-patel-625a8938a/"
-              target="_blank"
-              >LinkedIn</a
-            >
+            <a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> |
+            <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
-
           <div class="team-member">
             <p><strong>Priyanka Yadav</strong></p>
-            <a
-              href="https://github.com/0832cs251245priyanka-design"
-              target="_blank"
-              >GitHub</a
-            >
-            |
-            <a
-              href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/"
-              target="_blank"
-              >LinkedIn</a
-            >
+            <a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> |
+            <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
-
           <div class="team-member">
             <p><strong>Purnima Patidar</strong></p>
-            <a href="https://github.com/0832cs251248purnima-rgb" target="_blank"
-              >GitHub</a
-            >
-            |
-            <a
-              href="https://www.linkedin.com/in/purnima-patidar-2a3497445/"
-              target="_blank"
-              >LinkedIn</a
-            >
+            <a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> |
+            <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
-
           <div class="team-member">
             <p><strong>Raja Dhangar</strong></p>
-            <a href="https://github.com/0832cs251251raja-prog" target="_blank"
-              >GitHub</a
-            >
-            |
-            <a href="#" target="_blank">LinkedIn</a>
+            <a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Copyright.</p>
-        <div>
-          <a
-            href="index.html"
-            style="
-              background-color: #007bff;
-              color: white;
-              padding: 10px 20px;
-              text-decoration: none;
-              border-radius: 5px;
-            "
-            >Home</a
-          >
-        </div>
+        <p>© 2026 My Resort. All rights reserved.</p>
+        <a href="index.html">Home</a>
       </div>
     </footer>
+
+    <script src="script.js"></script>
   </body>
 </html>
