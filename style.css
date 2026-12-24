@@ -1353,3 +1353,16 @@ footer small {
 .admin-status-select { flex: 1 1 100%; min-width: 0; min-height: 42px; padding: 9px 11px; border: 1px solid #cbd8e4; border-radius: 7px; background: #fff; color: var(--ink); font: inherit; }
 .admin-card-actions { align-items: center; }
 .history-status { line-height: 1.5; }
+
+/* Receipt additions: shared with the existing My Resort visual theme. */
+.receipt-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1.5rem; text-align: left; margin: 1.5rem 0; }
+.receipt-details > div { padding: 0.75rem 0; border-bottom: 1px solid #e5eaf2; min-width: 0; }
+.receipt-details dt { color: #52627a; font-size: 0.9rem; margin-bottom: 0.25rem; }
+.receipt-details dd { margin: 0; color: #102b50; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .receipt-details { grid-template-columns: 1fr; } }
+@media print {
+  .site-header, .site-footer, .page-banner, .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .section, .phase9-section, .phase9-panel { padding: 0 !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; }
+  .receipt-details > div { break-inside: avoid; }
+}

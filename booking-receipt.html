@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Printable My Resort demo booking request receipt." />
+  <title>Booking Receipt | My Resort</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" /><span class="logo">My <span>Resort</span></span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+  <nav id="main-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="rooms.html">Our Rooms</a><a href="facilities.html">Facilities</a><a href="booking.html">Booking</a><a href="booking-history.html">Booking History</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="gallery.html">Gallery</a><a href="review.html">Reviews</a>
+  </nav>
+</header>
+<main>
+  <section class="page-banner"><p class="eyebrow">MY RESORT · DEMO DOCUMENT</p><h1>Booking request receipt</h1><p>Printable summary of a request saved in this browser.</p></section>
+  <section class="section phase9-section">
+    <div class="phase9-panel receipt-panel" id="receipt-details" aria-live="polite">
+      <h2>Booking request details</h2>
+      <p class="phase9-note">This is not a confirmed reservation, tax invoice, or proof of payment.</p>
+      <dl class="receipt-details">
+        <div><dt>Reference</dt><dd id="receipt-reference">—</dd></div>
+        <div><dt>Guest</dt><dd id="receipt-name">—</dd></div>
+        <div><dt>Email</dt><dd id="receipt-email">—</dd></div>
+        <div><dt>Phone</dt><dd id="receipt-phone">—</dd></div>
+        <div><dt>Room</dt><dd id="receipt-room">—</dd></div>
+        <div><dt>Stay</dt><dd id="receipt-dates">—</dd></div>
+        <div><dt>Guests</dt><dd id="receipt-guests">—</dd></div>
+        <div><dt>Nights</dt><dd id="receipt-nights">—</dd></div>
+        <div><dt>Rate per night</dt><dd id="receipt-rate">—</dd></div>
+        <div><dt>Estimated total</dt><dd id="receipt-total">—</dd></div>
+        <div><dt>Request status</dt><dd id="receipt-status">—</dd></div>
+      </dl>
+      <p id="receipt-message" class="phase9-note"></p>
+      <div class="phase9-actions no-print">
+        <button class="button" id="print-receipt" type="button">Print receipt</button>
+        <a class="button button-outline" href="booking-history.html">Back to booking history</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer no-print"><div class="footer-container"><div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div><div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Indore, Madhya Pradesh, India</p><p>Availability: 24/7</p></div></div></footer>
+<script src="script.js"></script>
+</body>
+</html>

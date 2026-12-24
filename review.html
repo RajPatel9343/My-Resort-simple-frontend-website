@@ -6,14 +6,13 @@
 
     <title>My Resort | Reviews</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="review.css" />
   </head>
 
   <body>
     <!-- HEADER -->
     <header class="site-header">
       <a class="brand" href="index.html">
-        <img src="images/logo-mark.png" alt="" width="260" height="119" />
+        <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="" width="260" height="119" />
         <span class="logo">My <span>Resort</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
@@ -28,7 +27,9 @@
           <a href="contact.html">Contact Us</a>
           <a href="gallery.html">Gallery</a>
           <a href="review.html" class="active" aria-current="page">Reviews</a>
-      </nav>
+      
+    <a href="facilities.html">Facilities</a>
+    <a href="booking-history.html">Booking History</a></nav>
     </header>
 
     <main>
@@ -102,7 +103,7 @@
         <div class="review-form-container">
           <h2>Write Your Review</h2>
 
-          <form action="#" method="post">
+          <form id="resort-review-form">
             <div class="form-group">
               <label for="name">Your Name</label>
               <input
@@ -148,7 +149,9 @@
               ></textarea>
             </div>
 
-            <button type="submit" class="review-button">Submit Review</button>
+            <button type="submit" class="review-button">Save Demo Review</button>
+            <p class="form-footnote">Demo only: reviews are saved in this browser on this device and are not published or sent to the resort.</p>
+            <p id="review-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
