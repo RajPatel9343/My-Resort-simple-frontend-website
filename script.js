@@ -468,3 +468,48 @@ if (receiptPanel) {
     if (printButton) printButton.addEventListener("click", function () { window.print(); });
   }
 }
+
+
+// Phase 13: FAQ search. Native details/summary keeps questions accessible without JS.
+const faqSearch = document.querySelector("#faq-search");
+if (faqSearch) {
+  const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+  const faqCategories = Array.from(document.querySelectorAll(".faq-category"));
+  const clearFaqSearch = document.querySelector("#faq-clear-search");
+  const faqSearchStatus = document.querySelector("#faq-search-status");
+  const faqNoResults = document.querySelector("#faq-no-results");
+
+  function filterFaqQuestions() {
+    const query = faqSearch.value.trim().toLocaleLowerCase();
+    let visibleQuestions = 0;
+
+    faqItems.forEach(function (item) {
+      const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
+      item.hidden = !matches;
+      if (matches) visibleQuestions += 1;
+      if (query && matches) item.open = true;
+      if (query && !matches) item.open = false;
+    });
+
+    faqCategories.forEach(function (category) {
+      const hasVisibleQuestion = category.querySelector(".faq-item:not([hidden])");
+      category.hidden = !hasVisibleQuestion;
+    });
+
+    if (faqNoResults) faqNoResults.hidden = visibleQuestions > 0;
+    if (faqSearchStatus) {
+      faqSearchStatus.textContent = query
+        ? visibleQuestions + (visibleQuestions === 1 ? " matching question found." : " matching questions found.")
+        : "Showing all " + visibleQuestions + " help questions.";
+    }
+  }
+
+  faqSearch.addEventListener("input", filterFaqQuestions);
+  if (clearFaqSearch) {
+    clearFaqSearch.addEventListener("click", function () {
+      faqSearch.value = "";
+      filterFaqQuestions();
+      faqSearch.focus();
+    });
+  }
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find answers to common questions about My Resort rooms, booking requests, facilities and booking records." />
+  <title>FAQ &amp; Help Center | My Resort</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="My Resort home">
+      <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" />
+      <span class="logo">My <span>Resort</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>Menu
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Our Rooms</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="booking.html">Booking</a>
+      <a href="booking-history.html">Booking History</a>
+      <a href="faq.html" class="active" aria-current="page">FAQ &amp; Help</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="review.html">Reviews</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="faq-hero">
+      <div class="faq-hero-content">
+        <p class="eyebrow">WE ARE HERE TO HELP</p>
+        <h1>Frequently Asked Questions</h1>
+        <p>Find helpful information about room options, booking requests, your booking records and resort facilities.</p>
+        <a class="button" href="#faq-list">Explore help topics</a>
+      </div>
+    </section>
+
+    <section class="faq-intro section">
+      <p class="eyebrow">MY RESORT HELP CENTER</p>
+      <h2>How can we help you?</h2>
+      <p>Browse the questions below or search for a topic. If you need more help, our contact details are available at the end of this page.</p>
+      <label class="faq-search-label" for="faq-search">Search questions</label>
+      <div class="faq-search-wrap">
+        <input id="faq-search" type="search" placeholder="Try “booking confirmation” or “room price”" autocomplete="off" />
+        <button class="button button-outline" id="faq-clear-search" type="button">Clear</button>
+      </div>
+      <p id="faq-search-status" class="faq-search-status" role="status" aria-live="polite">Showing all help topics.</p>
+    </section>
+
+    <section class="faq-list-section" id="faq-list">
+      <div class="faq-container">
+        <section class="faq-category" aria-labelledby="faq-booking-heading">
+          <div class="faq-category-heading"><span class="faq-category-number">01</span><div><p class="eyebrow">GETTING STARTED</p><h2 id="faq-booking-heading">Booking a room</h2></div></div>
+          <div class="faq-items">
+            <details class="faq-item">
+              <summary>How do I submit a booking request?</summary>
+              <div class="faq-answer"><p>Open the <a href="booking.html">Booking page</a>, enter your name and contact details, choose a room, select check-in and check-out dates, and enter the number of guests. Review the estimated price and submit the form. The website saves a demo request in your current browser and displays a reference number on the confirmation page.</p><p>Submitting the form is a request only. It does not check live room availability or confirm a reservation.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Does submitting the booking form confirm my room?</summary>
+              <div class="faq-answer"><p>No. This website is a front-end demonstration. Submitting the form records a local demo request; it does not contact a live reservation system or guarantee room availability. Please contact My Resort directly to discuss and confirm an actual stay.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can I change or cancel a booking request?</summary>
+              <div class="faq-answer"><p>The demo website does not provide a live amendment or cancellation service. You can remove a saved demo request from the Booking History page in this browser. For changes or cancellation of an actual reservation, contact the resort directly.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Why do I need to enter check-in and check-out dates?</summary>
+              <div class="faq-answer"><p>The dates are used to calculate the number of nights and show an estimated room cost. Check-out must be later than check-in. The estimate is not a quote for confirmed availability.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="faq-category" aria-labelledby="faq-rooms-heading">
+          <div class="faq-category-heading"><span class="faq-category-number">02</span><div><p class="eyebrow">ROOM INFORMATION</p><h2 id="faq-rooms-heading">Room categories &amp; prices</h2></div></div>
+          <div class="faq-items">
+            <details class="faq-item">
+              <summary>What room categories are available?</summary>
+              <div class="faq-answer"><p>My Resort showcases three room categories: Small Room, Big Room and Large Room. Visit the <a href="rooms.html">Our Rooms page</a> to explore the available room information and individual room pages.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>What are the room prices?</summary>
+              <div class="faq-answer"><ul><li>Small Room: <strong>₹3,500 per night</strong></li><li>Big Room: <strong>₹5,000 per night</strong></li><li>Large Room: <strong>₹7,500 per night</strong></li></ul><p>These are the prices displayed by this website. Confirm the final rate and any applicable charges directly with the resort before making travel plans.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How is the estimated booking total calculated?</summary>
+              <div class="faq-answer"><p>The website multiplies the selected room's displayed nightly rate by the number of nights between check-in and check-out. For example, two nights in a Small Room gives an estimate of ₹7,000. This is an estimate only, not a payment request or final invoice.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="faq-category" aria-labelledby="faq-records-heading">
+          <div class="faq-category-heading"><span class="faq-category-number">03</span><div><p class="eyebrow">YOUR BOOKING RECORDS</p><h2 id="faq-records-heading">Confirmation, history &amp; receipts</h2></div></div>
+          <div class="faq-items">
+            <details class="faq-item">
+              <summary>What does the booking confirmation page mean?</summary>
+              <div class="faq-answer"><p>The confirmation page confirms that your demo booking request was saved by the browser. It does not mean that a room has been reserved or approved by the resort. An actual reservation must be confirmed directly with My Resort.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Where can I see my booking history?</summary>
+              <div class="faq-answer"><p>Open <a href="booking-history.html">Booking History</a> on the same browser and device where you submitted the demo request. The page lists requests saved in that browser's local storage. If you use a different device or browser, the records will not automatically appear there.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How do I print a booking receipt?</summary>
+              <div class="faq-answer"><p>Open Booking History, find the relevant request and choose <strong>View / print receipt</strong>. On the receipt page, select <strong>Print receipt</strong> and choose a printer or save as PDF in your browser's print dialog. This document is a summary of a demo request, not a confirmed reservation, tax invoice or proof of payment.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Why can I not see my previous booking request?</summary>
+              <div class="faq-answer"><p>Demo requests are stored locally in your browser. They may not appear if you changed devices or browsers, cleared site data, used private browsing, or disabled browser storage. The website does not keep a secure online copy of these records.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can the admin dashboard update my booking on every device?</summary>
+              <div class="faq-answer"><p>No. The admin dashboard is a local demonstration. Status changes are saved only in that browser's local storage and are not shared with other visitors, devices or a resort management system. It is not a secure production admin system.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="faq-category" aria-labelledby="faq-payment-heading">
+          <div class="faq-category-heading"><span class="faq-category-number">04</span><div><p class="eyebrow">PAYMENTS &amp; FACILITIES</p><h2 id="faq-payment-heading">Payments and resort facilities</h2></div></div>
+          <div class="faq-items">
+            <details class="faq-item">
+              <summary>Can I pay online through this website?</summary>
+              <div class="faq-answer"><p>No. Online payment processing is not available on this demonstration website. Do not enter card, UPI, bank or other payment details into the booking form. Contact the resort directly to ask about current payment methods and arrangements.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Does the estimated total include every charge?</summary>
+              <div class="faq-answer"><p>The displayed total is a basic room-rate estimate calculated from the selected rate and number of nights. It does not verify taxes, extra services, discounts or other charges. Ask the resort to confirm the final amount before booking.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Where can I find information about facilities?</summary>
+              <div class="faq-answer"><p>Visit the <a href="facilities.html">Facilities page</a> to read about the facilities presented on this website. For current availability, operating details or any special arrangements, please contact the resort.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="faq-category" aria-labelledby="faq-data-heading">
+          <div class="faq-category-heading"><span class="faq-category-number">05</span><div><p class="eyebrow">WEBSITE INFORMATION</p><h2 id="faq-data-heading">Privacy &amp; technical help</h2></div></div>
+          <div class="faq-items">
+            <details class="faq-item">
+              <summary>Is my booking information stored in a secure online database?</summary>
+              <div class="faq-answer"><p>No. This is a front-end demonstration and does not use a server-side booking database. Demo booking requests and status changes are stored in local browser storage on the device used. Do not submit sensitive personal or payment information through this demonstration.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How can I contact My Resort for real booking assistance?</summary>
+              <div class="faq-answer"><p>You can email <a href="mailto:myresort@gmail.com">myresort@gmail.com</a> or call <a href="tel:+911234567890">+91 12345 67890</a>. My Resort is listed in Indore, Madhya Pradesh, India, with availability information shown as 24/7. Please contact the resort to verify current services and reservation arrangements.</p></div>
+            </details>
+          </div>
+        </section>
+        <p class="faq-no-results" id="faq-no-results" hidden>No matching questions found. Try a different search term or <a href="contact.html">contact us</a>.</p>
+      </div>
+    </section>
+
+    <section class="faq-contact-section">
+      <div class="faq-contact-card">
+        <p class="eyebrow">STILL NEED HELP?</p>
+        <h2>We're happy to help.</h2>
+        <p>For real booking enquiries, room availability, payment information or other assistance, please contact My Resort directly.</p>
+        <div class="faq-contact-actions">
+          <a class="button" href="contact.html">Contact Us</a>
+          <a class="faq-email-link" href="mailto:myresort@gmail.com">myresort@gmail.com</a>
+          <a class="faq-email-link" href="tel:+911234567890">+91 12345 67890</a>
+        </div>
+        <p class="faq-location">Indore, Madhya Pradesh, India · Availability information: 24/7</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div>
+      <div class="footer-box"><h3>Quick Links</h3><ul>
+        <li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li>
+        <li><a href="booking.html">Booking</a></li><li><a href="booking-history.html">Booking History</a></li>
+        <li><a href="facilities.html">Facilities</a></li><li><a href="faq.html" aria-current="page">FAQ &amp; Help</a></li>
+        <li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li>
+        <li><a href="review.html">Reviews</a></li><li><a href="contact.html">Contact Us</a></li>
+      </ul></div>
+      <div class="footer-box"><h3>Contact Us</h3><p>Email: <a href="mailto:myresort@gmail.com">myresort@gmail.com</a></p><p>Phone: <a href="tel:+911234567890">+91 12345 67890</a></p><p>Address: Indore, Madhya Pradesh, India</p><p>Availability: 24/7</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><a href="index.html">Home</a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
