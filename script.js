@@ -84,11 +84,8 @@ if (bookingForm) {
     }
   }
 
-  [roomSelect, checkinInput, checkoutInput, bookingForm.querySelector("#guests")].forEach(function (field) {
-    field.addEventListener("change", function () {
-      bookingForm.querySelector("#guests").setCustomValidity("");
-      updateBookingEstimate();
-    });
+  [roomSelect, checkinInput, checkoutInput].forEach(function (field) {
+    field.addEventListener("change", updateBookingEstimate);
   });
 
   bookingForm.addEventListener("submit", function (event) {
@@ -101,15 +98,6 @@ if (bookingForm) {
     const selectedRoom = roomSelect.options[roomSelect.selectedIndex];
     const rate = Number(selectedRoom.dataset.price || 0);
     const nights = Math.round((new Date(checkoutInput.value + "T00:00:00") - new Date(checkinInput.value + "T00:00:00")) / 86400000);
-    const guestCount = Number(bookingForm.querySelector("#guests").value);
-    const roomCapacity = selectedRoom.value === "large" ? 4 : 2;
-    if (guestCount > roomCapacity) {
-      const guestField = bookingForm.querySelector("#guests");
-      guestField.setCustomValidity("This room category accommodates up to " + roomCapacity + " guests.");
-      guestField.reportValidity();
-      return;
-    }
-    bookingForm.querySelector("#guests").setCustomValidity("");
     if (!rate || nights < 1) {
       checkoutInput.setCustomValidity("Check-out must be after check-in.");
       checkoutInput.reportValidity();
@@ -173,7 +161,7 @@ if (confirmationPanel) {
   }
 }
 
-// Booking history page
+// Booking history page: local demo editing, cancellation, deletion and receipts.
 const historyList = document.querySelector("#booking-history-list");
 if (historyList) {
   const emptyMessage = document.querySelector("#booking-history-empty");
@@ -190,55 +178,57 @@ if (historyList) {
       heading.textContent = booking.room + " booking request";
       const status = document.createElement("p");
       status.className = "history-status";
-      status.textContent = "Booking status: " + (booking.bookingStatus || "Pending review") + " · " + (booking.status || "Demo request — not confirmed");
+      status.textContent = "Status: " + (booking.bookingStatus || "Pending review") + " · " + (booking.status || "Demo request — not confirmed");
       const details = document.createElement("dl");
-      [
-        ["Reference", booking.id],
-        ["Guest", booking.name],
-        ["Stay", formatDate(booking.checkin) + " – " + formatDate(booking.checkout)],
-        ["Guests", String(booking.guests)],
-        ["Nights", String(booking.nights)],
-        ["Estimated total", formatMoney(booking.total)]
-      ].forEach(function (pair) {
-        const wrapper = document.createElement("div");
-        const term = document.createElement("dt");
-        const value = document.createElement("dd");
-        term.textContent = pair[0];
-        value.textContent = pair[1];
-        wrapper.append(term, value);
-        details.appendChild(wrapper);
+      [["Reference", booking.id],["Guest", booking.name],["Email", booking.email],["Stay", formatDate(booking.checkin) + " – " + formatDate(booking.checkout)],["Guests", String(booking.guests)],["Nights", String(booking.nights)],["Estimated total", formatMoney(booking.total)]].forEach(function(pair) {
+        const wrapper=document.createElement("div"), term=document.createElement("dt"), value=document.createElement("dd");
+        term.textContent=pair[0]; value.textContent=pair[1]; wrapper.append(term,value); details.appendChild(wrapper);
       });
-      const receiptLink = document.createElement("a");
-      receiptLink.className = "button button-outline";
-      receiptLink.href = "booking-receipt.html?id=" + encodeURIComponent(booking.id);
-      receiptLink.textContent = "View / print receipt";
-      const removeButton = document.createElement("button");
-      removeButton.type = "button";
-      removeButton.className = "button button-outline history-delete";
-      removeButton.textContent = "Delete this request";
-      removeButton.dataset.bookingId = booking.id;
-      card.append(heading, status, details, receiptLink, removeButton);
-      historyList.appendChild(card);
+      const actions=document.createElement("div"); actions.className="history-actions";
+      [["Edit request","edit"],["Cancel request","cancel"],["View / print receipt","receipt"],["Delete","delete"]].forEach(function(item) {
+        const button=document.createElement("button"); button.type="button"; button.className="button button-outline"; button.textContent=item[0]; button.dataset.action=item[1]; button.dataset.bookingId=booking.id; actions.appendChild(button);
+      });
+      card.append(heading,status,details,actions); historyList.appendChild(card);
     });
   }
-  historyList.addEventListener("click", function (event) {
-    const button = event.target.closest("button[data-booking-id]");
-    if (!button) return;
-    const remaining = readBookings().filter(function (item) { return item.id !== button.dataset.bookingId; });
-    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(remaining));
-    renderBookingHistory();
-  });
-  if (clearButton) {
-    clearButton.addEventListener("click", function () {
-      if (window.confirm("Delete all demo booking requests saved in this browser?")) {
-        localStorage.removeItem(BOOKING_STORAGE_KEY);
-        renderBookingHistory();
+  historyList.addEventListener("click",function(event) {
+    const button=event.target.closest("button[data-booking-id]");
+    if(!button) return;
+    const id=button.dataset.bookingId, action=button.dataset.action;
+    const bookings=readBookings(), index=bookings.findIndex(item=>item.id===id);
+    if(index<0) return;
+    const item=bookings[index];
+    if(action==="receipt") { window.location.href="booking-receipt.html?id="+encodeURIComponent(id); return; }
+    if(action==="delete") {
+      if(!window.confirm("Permanently delete this demo request from this browser?")) return;
+      bookings.splice(index,1);
+    } else if(action==="cancel") {
+      if(!window.confirm("Mark this local demo request as cancelled? This does not cancel a real reservation.")) return;
+      item.bookingStatus="Cancelled"; item.status="Demo request cancelled locally";
+    } else if(action==="edit") {
+      const newName=window.prompt("Guest name:",item.name||"");
+      if(newName===null) return;
+      const newEmail=window.prompt("Guest email:",item.email||"");
+      if(newEmail===null) return;
+      const newCheckin=window.prompt("Check-in (YYYY-MM-DD):",item.checkin||"");
+      if(newCheckin===null) return;
+      const newCheckout=window.prompt("Check-out (YYYY-MM-DD):",item.checkout||"");
+      if(newCheckout===null) return;
+      if(!newName.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(newCheckin) || !/^\d{4}-\d{2}-\d{2}$/.test(newCheckout) || newCheckout<=newCheckin) {
+        window.alert("Please enter a guest name and valid dates. Check-out must be after check-in."); return;
       }
-    });
-  }
+      const rates={"Small Room":3500,"Big Room":5000,"Large Room":7500};
+      const nights=Math.round((new Date(newCheckout+"T00:00:00")-new Date(newCheckin+"T00:00:00"))/86400000);
+      item.name=newName.trim(); item.email=newEmail.trim(); item.checkin=newCheckin; item.checkout=newCheckout; item.nights=nights;
+      item.total=(rates[item.room]||Number(item.rate)||0)*nights; item.bookingStatus="Pending review"; item.status="Edited demo request — not confirmed";
+    }
+    localStorage.setItem(BOOKING_STORAGE_KEY,JSON.stringify(bookings)); renderBookingHistory();
+  });
+  if(clearButton) clearButton.addEventListener("click",function(){
+    if(window.confirm("Delete all demo booking requests saved in this browser?")) { localStorage.removeItem(BOOKING_STORAGE_KEY); renderBookingHistory(); }
+  });
   renderBookingHistory();
 }
-
 
 // Phase 10: local demo admin dashboard (not a secure production admin system).
 const adminList = document.querySelector("#admin-booking-list");
@@ -390,126 +380,107 @@ if (adminList) {
 }
 
 
-// Contact enquiry: prepare an email in the visitor's configured email application.
-const contactForm = document.querySelector("#contact-enquiry-form");
-if (contactForm) {
-  contactForm.addEventListener("submit", function (event) {
+// PHASE 14: local review collection (demo only; never presented as verified public reviews).
+const REVIEW_STORAGE_KEY = "myResortDemoReviews";
+const reviewForm = document.querySelector("#resort-review-form") || document.querySelector('form[action="#"][method="post"]');
+if (reviewForm && document.querySelector("#rating") && document.querySelector("#message")) {
+  reviewForm.id = "resort-review-form";
+  reviewForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
-    const name = contactForm.querySelector("#contact-name").value.trim();
-    const email = contactForm.querySelector("#contact-email").value.trim();
-    const subject = contactForm.querySelector("#subject").value.trim() || "Website enquiry from " + name;
-    const message = contactForm.querySelector("#message").value.trim();
-    const body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-    const feedback = document.querySelector("#contact-feedback");
-    if (feedback) feedback.textContent = "Opening your email application. If it does not open, email myresort@gmail.com directly.";
-    window.location.href = "mailto:myresort@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    if (!reviewForm.reportValidity()) return;
+    let reviews=[];
+    try { reviews=JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY)||"[]"); if(!Array.isArray(reviews)) reviews=[]; } catch(error) { reviews=[]; }
+    const entry={name:document.querySelector("#name").value.trim(),rating:Number(document.querySelector("#rating").value),message:document.querySelector("#message").value.trim(),date:new Date().toISOString()};
+    reviews.unshift(entry); localStorage.setItem(REVIEW_STORAGE_KEY,JSON.stringify(reviews.slice(0,30)));
+    let feedback=document.querySelector("#review-feedback");
+    if(!feedback) { feedback=document.createElement("p"); feedback.id="review-feedback"; feedback.setAttribute("role","status"); reviewForm.appendChild(feedback); }
+    feedback.textContent="Thank you. Your sample review has been saved in this browser only; it has not been published or sent to the resort.";
+    reviewForm.reset();
+    renderLocalReviews();
+  });
+}
+function renderLocalReviews() {
+  const host=document.querySelector("#local-review-list");
+  if(!host) return;
+  let items=[]; try { items=JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY)||"[]"); } catch(error) { items=[]; }
+  host.textContent="";
+  items.forEach(function(item) {
+    const card=document.createElement("article"); card.className="review-card local-review-card";
+    const title=document.createElement("h3"); title.textContent=item.name+" · "+("★".repeat(Math.max(1,Math.min(5,item.rating))));
+    const message=document.createElement("p"); message.textContent=item.message;
+    const note=document.createElement("small"); note.textContent="Local demo review · "+new Date(item.date).toLocaleDateString();
+    card.append(title,message,note); host.appendChild(card);
+  });
+}
+renderLocalReviews();
+
+// PHASE 14: accessible image lightbox for gallery photos.
+const galleryImages=Array.from(document.querySelectorAll("main .cards img, main .gallery-grid img"));
+if(galleryImages.length) {
+  const lightbox=document.createElement("div"); lightbox.className="gallery-lightbox"; lightbox.hidden=true;
+  lightbox.innerHTML='<div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Gallery image"><button type="button" class="lightbox-close" aria-label="Close image">×</button><img alt=""><p></p></div>';
+  document.body.appendChild(lightbox);
+  const lightboxImage=lightbox.querySelector("img"), lightboxCaption=lightbox.querySelector("p"), closeButton=lightbox.querySelector("button");
+  function closeLightbox(){lightbox.hidden=true;document.body.classList.remove("lightbox-open");}
+  galleryImages.forEach(function(img){
+    img.tabIndex=0; img.setAttribute("role","button"); img.setAttribute("aria-label","Open larger image: "+(img.alt||"Resort gallery image"));
+    function openImage(){lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=img.alt||"My Resort gallery";lightbox.hidden=false;document.body.classList.add("lightbox-open");closeButton.focus();}
+    img.addEventListener("click",openImage); img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openImage();}});
+  });
+  closeButton.addEventListener("click",closeLightbox);
+  lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLightbox();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lightbox.hidden)closeLightbox();});
+}
+
+// PHASE 13/14: FAQ filtering.
+const faqSearch=document.querySelector("#faq-search");
+if(faqSearch) {
+  const questions=Array.from(document.querySelectorAll(".faq-item"));
+  const status=document.querySelector("#faq-search-status");
+  faqSearch.addEventListener("input",function(){
+    const q=faqSearch.value.trim().toLowerCase(); let count=0;
+    questions.forEach(function(item){const match=!q||item.textContent.toLowerCase().includes(q);item.hidden=!match;if(match)count++;});
+    if(status)status.textContent=q?count+" matching questions found.":"Showing all questions.";
   });
 }
 
-// Reviews are a local demonstration only; they are not published or transmitted.
-const reviewForm = document.querySelector("#resort-review-form");
-if (reviewForm) {
-  reviewForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!reviewForm.checkValidity()) { reviewForm.reportValidity(); return; }
-    const key = "myResortDemoReviews";
-    let reviews = [];
-    try { reviews = JSON.parse(localStorage.getItem(key) || "[]"); if (!Array.isArray(reviews)) reviews = []; } catch (error) { reviews = []; }
-    const review = {
-      name: reviewForm.querySelector("#name").value.trim(),
-      email: reviewForm.querySelector("#email").value.trim(),
-      rating: Number(reviewForm.querySelector("#rating").value),
-      message: reviewForm.querySelector("#message").value.trim(),
-      createdAt: new Date().toISOString()
-    };
-    try {
-      reviews.unshift(review);
-      localStorage.setItem(key, JSON.stringify(reviews));
-      const feedback = document.querySelector("#review-feedback");
-      if (feedback) feedback.textContent = "Your demo review has been saved in this browser only. It has not been published or sent to My Resort.";
-      reviewForm.reset();
-    } catch (error) {
-      const feedback = document.querySelector("#review-feedback");
-      if (feedback) feedback.textContent = "This browser could not save the demo review. Please check browser storage settings.";
-    }
-  });
-}
-
-// Printable receipt: load the selected local demo request by query string or current session.
-const receiptPanel = document.querySelector("#receipt-details");
-if (receiptPanel) {
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get("id") || sessionStorage.getItem(CURRENT_BOOKING_KEY);
-  const booking = readBookings().find(function (item) { return item.id === requestedId; });
-  if (!booking) {
-    receiptPanel.innerHTML = '<h2>Receipt unavailable</h2><p>No matching demo booking request was found in this browser. Requests are stored locally and may have been cleared or created on another device.</p><a class="button" href="booking-history.html">Return to booking history</a>';
+// PHASE 13/14: printable booking receipt, selected by ?id= or latest local request.
+const receiptDetails=document.querySelector("#receipt-details");
+if(receiptDetails) {
+  const params=new URLSearchParams(window.location.search), requested=params.get("id");
+  const bookings=readBookings(); const booking=bookings.find(item=>item.id===requested)||(requested?null:bookings.find(item=>item.id===sessionStorage.getItem(CURRENT_BOOKING_KEY)))||bookings[0];
+  if(!booking) {
+    receiptDetails.textContent="No saved demo booking request was found in this browser.";
   } else {
-    const values = {
-      "receipt-reference": booking.id,
-      "receipt-name": booking.name || "Not provided",
-      "receipt-email": booking.email || "Not provided",
-      "receipt-phone": booking.phone || "Not provided",
-      "receipt-room": booking.room || "Not provided",
-      "receipt-dates": formatDate(booking.checkin) + " – " + formatDate(booking.checkout),
-      "receipt-guests": String(booking.guests || "—"),
-      "receipt-nights": String(booking.nights || "—"),
-      "receipt-rate": formatMoney(booking.rate || 0),
-      "receipt-total": formatMoney(booking.total || 0),
-      "receipt-status": booking.bookingStatus || "Pending review"
-    };
-    Object.keys(values).forEach(function (id) {
-      const node = document.getElementById(id);
-      if (node) node.textContent = values[id];
+    [["Reference",booking.id],["Guest",booking.name],["Email",booking.email],["Phone",booking.phone],["Room",booking.room],["Stay",formatDate(booking.checkin)+" – "+formatDate(booking.checkout)],["Guests",booking.guests],["Nights",booking.nights],["Rate per night",formatMoney(booking.rate)],["Estimated total",formatMoney(booking.total)],["Status",booking.bookingStatus||"Pending review"]].forEach(function(pair){
+      const row=document.createElement("div"),term=document.createElement("dt"),value=document.createElement("dd");term.textContent=pair[0];value.textContent=pair[1]??"—";row.append(term,value);receiptDetails.appendChild(row);
     });
-    const message = document.querySelector("#receipt-message");
-    if (message) message.textContent = "Created on " + new Date(booking.createdAt).toLocaleString("en-IN") + ". This is an estimated request summary only; it is not a confirmed reservation or payment receipt.";
-    const printButton = document.querySelector("#print-receipt");
-    if (printButton) printButton.addEventListener("click", function () { window.print(); });
   }
+  const printButton=document.querySelector("#print-receipt"); if(printButton)printButton.addEventListener("click",function(){window.print();});
+}
+
+// PHASE 14: gentle scroll reveal, disabled for reduced-motion preferences.
+if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealTargets=document.querySelectorAll("main section, .room-card, .facility-card, .review-card, .history-card");
+  revealTargets.forEach(function(el){el.classList.add("reveal-ready");});
+  const observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}});
+  },{threshold:0.08});
+  revealTargets.forEach(function(el){observer.observe(el);});
 }
 
 
-// Phase 13: FAQ search. Native details/summary keeps questions accessible without JS.
-const faqSearch = document.querySelector("#faq-search");
-if (faqSearch) {
-  const faqItems = Array.from(document.querySelectorAll(".faq-item"));
-  const faqCategories = Array.from(document.querySelectorAll(".faq-category"));
-  const clearFaqSearch = document.querySelector("#faq-clear-search");
-  const faqSearchStatus = document.querySelector("#faq-search-status");
-  const faqNoResults = document.querySelector("#faq-no-results");
-
-  function filterFaqQuestions() {
-    const query = faqSearch.value.trim().toLocaleLowerCase();
-    let visibleQuestions = 0;
-
-    faqItems.forEach(function (item) {
-      const matches = !query || item.textContent.toLocaleLowerCase().includes(query);
-      item.hidden = !matches;
-      if (matches) visibleQuestions += 1;
-      if (query && matches) item.open = true;
-      if (query && !matches) item.open = false;
-    });
-
-    faqCategories.forEach(function (category) {
-      const hasVisibleQuestion = category.querySelector(".faq-item:not([hidden])");
-      category.hidden = !hasVisibleQuestion;
-    });
-
-    if (faqNoResults) faqNoResults.hidden = visibleQuestions > 0;
-    if (faqSearchStatus) {
-      faqSearchStatus.textContent = query
-        ? visibleQuestions + (visibleQuestions === 1 ? " matching question found." : " matching questions found.")
-        : "Showing all " + visibleQuestions + " help questions.";
-    }
-  }
-
-  faqSearch.addEventListener("input", filterFaqQuestions);
-  if (clearFaqSearch) {
-    clearFaqSearch.addEventListener("click", function () {
-      faqSearch.value = "";
-      filterFaqQuestions();
-      faqSearch.focus();
-    });
-  }
+// PHASE 14: contact enquiry mailto handoff (no backend or automatic email sending).
+const contactForm=document.querySelector("#contact-enquiry-form");
+if(contactForm) {
+  contactForm.addEventListener("submit",function(event) {
+    event.preventDefault();
+    if(!contactForm.reportValidity()) return;
+    const fields=new FormData(contactForm);
+    const subject=fields.get("subject")||"My Resort enquiry";
+    const body=["Name: "+(fields.get("name")||""),"Email: "+(fields.get("email")||""),"Message:",(fields.get("message")||"")].join("\n");
+    const feedback=document.querySelector("#contact-feedback");
+    if(feedback) feedback.textContent="Your email application will open with the enquiry prepared. Please review and send it there.";
+    window.location.href="mailto:myresort@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  });
 }

@@ -1,43 +1,20 @@
-# My Resort – Front-end website
+# My Resort — Website Project
 
-A static HTML, CSS and vanilla JavaScript demonstration website. It can be hosted on GitHub Pages.
+Static website built with HTML, CSS and vanilla JavaScript. Designed for GitHub Pages.
 
-## Run locally
+## Pages
+Home, rooms, room details, booking request, confirmation, booking history, printable receipt, demo admin dashboard, facilities, about, contact, gallery, reviews and FAQ & Help.
 
-1. Extract the project folder.
-2. Open `index.html` in a browser, or use a simple local static server.
-3. Keep `style.css`, `script.js`, and `My Resort Tropical Escape Logo.webp` beside the HTML pages.
+## Demo limitations
+- Booking requests and admin status changes are stored in local browser storage only.
+- Demo requests do not confirm room availability or create real reservations.
+- No online payments or secure server-side booking database are provided.
+- Review entries are saved locally in the browser and are not published or verified.
+- Contact form opens the visitor's email application; it does not send email itself.
+- The receipt is a printable demo request summary, not a tax invoice or proof of payment.
 
-## Main pages
-
-- `index.html` – home
-- `rooms.html`, `small-room.html`, `big-room.html`, `large-room.html` – rooms
-- `booking.html` – demo booking request and price estimate
-- `booking-confirmation.html` – current request summary
-- `booking-history.html` – requests saved in this browser
-- `booking-receipt.html` – printable local demo request summary
-- `admin.html` – local demo request management
-- `facilities.html`, `about.html`, `contact.html`, `gallery.html`, `review.html`
-
-## Important demo limitations
-
-- Booking requests, booking history, admin status changes and submitted demo reviews use browser storage (`localStorage` / `sessionStorage`). They are not sent to a server and do not synchronize between devices or browsers.
-- A booking request is not a confirmed reservation. Availability must be confirmed directly with the resort.
-- No online payment is processed.
-- The printable receipt is only a summary of a locally saved request. It is not a tax invoice, payment receipt or proof of a confirmed reservation.
-- The contact form prepares an email in the visitor's configured email application. It does not send email itself.
-- The admin page is not password-protected and must not be treated as a secure production administration system.
-- Reviews are saved only in the visitor's browser and are not publicly published.
-
-## Room rates (unchanged)
-
-- Small Room: ₹3,500 per room per night
-- Big Room: ₹5,000 per room per night
-- Large Room: ₹7,500 per room per night
+## Room rates
+Small Room ₹3,500/night · Big Room ₹5,000/night · Large Room ₹7,500/night.
 
 ## Contact
-
-- Email: myresort@gmail.com
-- Phone: +91 12345 67890
-- Location: Indore, Madhya Pradesh, India
-- Availability information: 24/7
+myresort@gmail.com · +91 12345 67890 · Indore, Madhya Pradesh, India · Availability information 24/7.
