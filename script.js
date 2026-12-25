@@ -41,10 +41,29 @@ const CURRENT_BOOKING_KEY = "myResortCurrentBookingId";
 function readBookings() {
   try {
     const saved = JSON.parse(safeStorageGet(localStorage, BOOKING_STORAGE_KEY, "[]"));
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? saved.filter(function (item) {
+      return item && typeof item === "object" && !Array.isArray(item) && typeof item.id === "string";
+    }) : [];
   } catch (error) {
     return [];
   }
+}
+
+function saveBookings(bookings) {
+  return safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+}
+
+function isValidDateString(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parts = value.split("-").map(Number);
+  const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return date.getUTCFullYear() === parts[0] &&
+    date.getUTCMonth() === parts[1] - 1 && date.getUTCDate() === parts[2];
+}
+
+function getLocalDateString() {
+  const now = new Date();
+  return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
 function formatMoney(amount) {
@@ -70,8 +89,7 @@ if (bookingForm) {
   const totalOutput = bookingForm.querySelector("#summary-total");
   const messageOutput = bookingForm.querySelector("#summary-message");
   const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  const localToday = getLocalDateString();
   checkinInput.min = localToday;
   checkoutInput.min = localToday;
 
@@ -113,8 +131,9 @@ if (bookingForm) {
     const selectedRoom = roomSelect.options[roomSelect.selectedIndex];
     const rate = Number(selectedRoom.dataset.price || 0);
     const nights = Math.round((new Date(checkoutInput.value + "T00:00:00") - new Date(checkinInput.value + "T00:00:00")) / 86400000);
-    if (!rate || nights < 1) {
-      checkoutInput.setCustomValidity("Check-out must be after check-in.");
+    if (!rate || nights < 1 || !isValidDateString(checkinInput.value) ||
+        !isValidDateString(checkoutInput.value) || checkinInput.value < localToday) {
+      checkoutInput.setCustomValidity("Enter valid dates from today onward, with check-out after check-in.");
       checkoutInput.reportValidity();
       return;
     }
@@ -139,7 +158,7 @@ if (bookingForm) {
     const bookings = readBookings();
     bookings.unshift(booking);
     try {
-      if (!safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings)) ||
+      if (!saveBookings(bookings) ||
           !safeStorageSet(sessionStorage, CURRENT_BOOKING_KEY, booking.id)) {
         throw new Error("Browser storage is unavailable");
       }
@@ -231,15 +250,22 @@ if (historyList) {
       if(newCheckin===null) return;
       const newCheckout=window.prompt("Check-out (YYYY-MM-DD):",item.checkout||"");
       if(newCheckout===null) return;
-      if(!newName.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(newCheckin) || !/^\d{4}-\d{2}-\d{2}$/.test(newCheckout) || newCheckout<=newCheckin) {
-        window.alert("Please enter a guest name and valid dates. Check-out must be after check-in."); return;
+      const today = getLocalDateString();
+      if(!newName.trim() || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newEmail.trim()) ||
+         !isValidDateString(newCheckin) || !isValidDateString(newCheckout) ||
+         newCheckin < today || newCheckout <= newCheckin) {
+        window.alert("Please enter a guest name, valid email, and real dates from today onward. Check-out must be after check-in."); return;
       }
       const rates={"Small Room":3500,"Big Room":5000,"Large Room":7500};
       const nights=Math.round((new Date(newCheckout+"T00:00:00")-new Date(newCheckin+"T00:00:00"))/86400000);
       item.name=newName.trim(); item.email=newEmail.trim(); item.checkin=newCheckin; item.checkout=newCheckout; item.nights=nights;
       item.total=(rates[item.room]||Number(item.rate)||0)*nights; item.bookingStatus="Pending review"; item.status="Edited demo request — not confirmed";
     }
-    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings)); renderBookingHistory();
+    if (!saveBookings(bookings)) {
+      window.alert("Could not save this change in browser storage. Your previous saved data is unchanged.");
+      return;
+    }
+    renderBookingHistory();
   });
   if(clearButton) clearButton.addEventListener("click",function(){
     if(window.confirm("Delete all demo booking requests saved in this browser?")) { safeStorageRemove(localStorage, BOOKING_STORAGE_KEY); renderBookingHistory(); }
@@ -371,11 +397,11 @@ if (adminList) {
     } else if (control.dataset.adminAction === "delete") {
       if (!window.confirm("Delete this demo request from this browser?")) return;
       const remaining = bookings.filter(function (item) { return item.id !== id; });
-      safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(remaining));
+      if (!saveBookings(remaining)) window.alert("Could not save this change in browser storage.");
       renderAdminDashboard();
       return;
     }
-    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    if (!saveBookings(bookings)) window.alert("Could not save this change in browser storage.");
     renderAdminDashboard();
   });
 
@@ -386,7 +412,7 @@ if (adminList) {
     const target = bookings.find(function (item) { return item.id === select.dataset.bookingId; });
     if (!target) return;
     target.bookingStatus = select.value;
-    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    if (!saveBookings(bookings)) window.alert("Could not save this change in browser storage.");
     renderAdminDashboard();
   });
 
