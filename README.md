@@ -1,4 +1,4 @@
-# My Resort — Final Website Release (Phases 1–19)
+# My Resort — Final Website Release (Phases 1–22)
 
 Static resort website built with HTML, CSS and vanilla JavaScript for GitHub Pages.
 
@@ -33,3 +33,13 @@ See `DEPLOYMENT-GUIDE.md` for GitHub Pages instructions and a live-site checklis
 
 ## Release validation
 Static checks passed for JavaScript syntax, CSS brace balance, duplicate IDs, local references and page metadata, including social-preview metadata. Graphical browser/mobile testing and actual GitHub Pages deployment remain to be performed.
+
+## Latest release additions (Phases 20–22)
+- Guarded browser storage access and clearer booking-save failure handling.
+- Added sensible maximum lengths to booking and contact form fields.
+- Improved gallery lightbox keyboard focus handling and mobile-menu close behavior.
+- Added browser theme-color and referrer-policy metadata.
+- Added `release-audit.py` for repeatable local static checks.
+
+## Run the static release audit
+From this folder, run `python release-audit.py`. Python 3 is required. This audit does not run a browser or verify a live deployment. See `PHASE-20-22-RELEASE-NOTES.md` for scope and limitations.

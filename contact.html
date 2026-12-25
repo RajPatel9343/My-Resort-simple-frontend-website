@@ -18,7 +18,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <a class="brand" href="index.html">
-    <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" / loading="eager" decoding="async">
+    <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" loading="eager" decoding="async">
     <span class="logo">My <span>Resort</span></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
@@ -45,10 +45,10 @@
     <div class="contact-detail"><strong>Address</strong><p>Indore, Madhya Pradesh, India</p></div>
   </div>
   <form class="booking-form" id="contact-enquiry-form"><h2>Send an enquiry</h2>
-    <label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" required />
-    <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" required />
-    <label for="subject">Subject</label><input id="subject" name="subject" type="text" />
-    <label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
+    <label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" maxlength="80" required />
+    <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" maxlength="254" required />
+    <label for="subject">Subject</label><input id="subject" name="subject" type="text" maxlength="120" />
+    <label for="message">Message</label><textarea id="message" name="message" maxlength="2000" rows="5" required></textarea>
     <button class="button form-button" type="submit">Send Message</button>
   <p class="form-footnote">This demo prepares an email in your email application. It does not send or store messages on this website.</p><p id="contact-feedback" role="status" aria-live="polite"></p></form>
 </section>

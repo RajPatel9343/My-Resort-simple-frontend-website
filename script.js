@@ -1,3 +1,15 @@
+// Phase 20: guarded browser storage helpers for private-browsing and quota errors.
+function safeStorageGet(storage, key, fallback) {
+  try { const value = storage.getItem(key); return value === null ? fallback : value; }
+  catch (error) { return fallback; }
+}
+function safeStorageSet(storage, key, value) {
+  try { storage.setItem(key, value); return true; } catch (error) { return false; }
+}
+function safeStorageRemove(storage, key) {
+  try { storage.removeItem(key); return true; } catch (error) { return false; }
+}
+
 // Mobile navigation menu
 const menuButton = document.querySelector(".nav-toggle");
 const menu = document.querySelector("#main-nav");
@@ -10,6 +22,9 @@ if (menuButton && menu) {
   }
   menuButton.addEventListener("click", function () {
     setMenu(!menu.classList.contains("open"));
+  });
+  menu.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setMenu(false);
   });
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && menu.classList.contains("open")) {
@@ -25,7 +40,7 @@ const CURRENT_BOOKING_KEY = "myResortCurrentBookingId";
 
 function readBookings() {
   try {
-    const saved = JSON.parse(localStorage.getItem(BOOKING_STORAGE_KEY) || "[]");
+    const saved = JSON.parse(safeStorageGet(localStorage, BOOKING_STORAGE_KEY, "[]"));
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
     return [];
@@ -124,8 +139,10 @@ if (bookingForm) {
     const bookings = readBookings();
     bookings.unshift(booking);
     try {
-      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
-      sessionStorage.setItem(CURRENT_BOOKING_KEY, booking.id);
+      if (!safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings)) ||
+          !safeStorageSet(sessionStorage, CURRENT_BOOKING_KEY, booking.id)) {
+        throw new Error("Browser storage is unavailable");
+      }
       window.location.href = "booking-confirmation.html";
     } catch (error) {
       const feedback = document.querySelector("#booking-feedback");
@@ -141,7 +158,7 @@ if (bookingForm) {
 // Confirmation page
 const confirmationPanel = document.querySelector("#confirmation-details");
 if (confirmationPanel) {
-  const bookingId = sessionStorage.getItem(CURRENT_BOOKING_KEY);
+  const bookingId = safeStorageGet(sessionStorage, CURRENT_BOOKING_KEY, "");
   const booking = readBookings().find(function (item) { return item.id === bookingId; });
   if (booking) {
     const values = {
@@ -222,10 +239,10 @@ if (historyList) {
       item.name=newName.trim(); item.email=newEmail.trim(); item.checkin=newCheckin; item.checkout=newCheckout; item.nights=nights;
       item.total=(rates[item.room]||Number(item.rate)||0)*nights; item.bookingStatus="Pending review"; item.status="Edited demo request — not confirmed";
     }
-    localStorage.setItem(BOOKING_STORAGE_KEY,JSON.stringify(bookings)); renderBookingHistory();
+    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings)); renderBookingHistory();
   });
   if(clearButton) clearButton.addEventListener("click",function(){
-    if(window.confirm("Delete all demo booking requests saved in this browser?")) { localStorage.removeItem(BOOKING_STORAGE_KEY); renderBookingHistory(); }
+    if(window.confirm("Delete all demo booking requests saved in this browser?")) { safeStorageRemove(localStorage, BOOKING_STORAGE_KEY); renderBookingHistory(); }
   });
   renderBookingHistory();
 }
@@ -354,11 +371,11 @@ if (adminList) {
     } else if (control.dataset.adminAction === "delete") {
       if (!window.confirm("Delete this demo request from this browser?")) return;
       const remaining = bookings.filter(function (item) { return item.id !== id; });
-      localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(remaining));
+      safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(remaining));
       renderAdminDashboard();
       return;
     }
-    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings));
     renderAdminDashboard();
   });
 
@@ -369,7 +386,7 @@ if (adminList) {
     const target = bookings.find(function (item) { return item.id === select.dataset.bookingId; });
     if (!target) return;
     target.bookingStatus = select.value;
-    localStorage.setItem(BOOKING_STORAGE_KEY, JSON.stringify(bookings));
+    safeStorageSet(localStorage, BOOKING_STORAGE_KEY, JSON.stringify(bookings));
     renderAdminDashboard();
   });
 
@@ -389,9 +406,14 @@ if (reviewForm && document.querySelector("#rating") && document.querySelector("#
     event.preventDefault();
     if (!reviewForm.reportValidity()) return;
     let reviews=[];
-    try { reviews=JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY)||"[]"); if(!Array.isArray(reviews)) reviews=[]; } catch(error) { reviews=[]; }
+    try { reviews=JSON.parse(safeStorageGet(localStorage, REVIEW_STORAGE_KEY, "[]")); if(!Array.isArray(reviews)) reviews=[]; } catch(error) { reviews=[]; }
     const entry={name:document.querySelector("#name").value.trim(),rating:Number(document.querySelector("#rating").value),message:document.querySelector("#message").value.trim(),date:new Date().toISOString()};
-    reviews.unshift(entry); localStorage.setItem(REVIEW_STORAGE_KEY,JSON.stringify(reviews.slice(0,30)));
+    reviews.unshift(entry);
+    if (!safeStorageSet(localStorage, REVIEW_STORAGE_KEY, JSON.stringify(reviews.slice(0,30)))) {
+      const feedback=document.querySelector("#review-feedback");
+      if(feedback) feedback.textContent="Your browser could not save this demo review. Enable browser storage and try again.";
+      return;
+    }
     let feedback=document.querySelector("#review-feedback");
     if(!feedback) { feedback=document.createElement("p"); feedback.id="review-feedback"; feedback.setAttribute("role","status"); reviewForm.appendChild(feedback); }
     feedback.textContent="Thank you. Your sample review has been saved in this browser only; it has not been published or sent to the resort.";
@@ -402,7 +424,7 @@ if (reviewForm && document.querySelector("#rating") && document.querySelector("#
 function renderLocalReviews() {
   const host=document.querySelector("#local-review-list");
   if(!host) return;
-  let items=[]; try { items=JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY)||"[]"); } catch(error) { items=[]; }
+  let items=[]; try { items=JSON.parse(safeStorageGet(localStorage, REVIEW_STORAGE_KEY, "[]")); } catch(error) { items=[]; }
   host.textContent="";
   items.forEach(function(item) {
     const card=document.createElement("article"); card.className="review-card local-review-card";
@@ -421,14 +443,35 @@ if(galleryImages.length) {
   lightbox.innerHTML='<div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Gallery image"><button type="button" class="lightbox-close" aria-label="Close image">×</button><img alt=""><p></p></div>';
   document.body.appendChild(lightbox);
   const lightboxImage=lightbox.querySelector("img"), lightboxCaption=lightbox.querySelector("p"), closeButton=lightbox.querySelector("button");
-  function closeLightbox(){lightbox.hidden=true;document.body.classList.remove("lightbox-open");}
+  let previouslyFocused = null;
+  function closeLightbox(){
+    lightbox.hidden=true;
+    document.body.classList.remove("lightbox-open");
+    if(previouslyFocused && typeof previouslyFocused.focus === "function") previouslyFocused.focus();
+  }
   galleryImages.forEach(function(img){
     img.tabIndex=0; img.setAttribute("role","button"); img.setAttribute("aria-label","Open larger image: "+(img.alt||"Resort gallery image"));
-    function openImage(){lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=img.alt||"My Resort gallery";lightbox.hidden=false;document.body.classList.add("lightbox-open");closeButton.focus();}
+    function openImage(){
+      previouslyFocused=document.activeElement;
+      lightboxImage.src=img.currentSrc||img.src;
+      lightboxImage.alt=img.alt;
+      lightboxCaption.textContent=img.alt||"My Resort gallery";
+      lightbox.hidden=false;
+      document.body.classList.add("lightbox-open");
+      closeButton.focus();
+    }
     img.addEventListener("click",openImage); img.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openImage();}});
   });
   closeButton.addEventListener("click",closeLightbox);
   lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLightbox();});
+  lightbox.addEventListener("keydown",function(e){
+    if(e.key!=="Tab") return;
+    const focusable=Array.from(lightbox.querySelectorAll("button,[href],input,select,textarea,[tabindex]:not([tabindex='-1'])")).filter(el=>!el.disabled);
+    if(!focusable.length) return;
+    const first=focusable[0], last=focusable[focusable.length-1];
+    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+  });
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!lightbox.hidden)closeLightbox();});
 }
 
@@ -448,7 +491,7 @@ if(faqSearch) {
 const receiptDetails=document.querySelector("#receipt-details");
 if(receiptDetails) {
   const params=new URLSearchParams(window.location.search), requested=params.get("id");
-  const bookings=readBookings(); const booking=bookings.find(item=>item.id===requested)||(requested?null:bookings.find(item=>item.id===sessionStorage.getItem(CURRENT_BOOKING_KEY)))||bookings[0];
+  const bookings=readBookings(); const booking=bookings.find(item=>item.id===requested)||(requested?null:bookings.find(item=>item.id===safeStorageGet(sessionStorage, CURRENT_BOOKING_KEY, "")))||bookings[0];
   if(!booking) {
     receiptDetails.textContent="No saved demo booking request was found in this browser.";
   } else {
