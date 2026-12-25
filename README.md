@@ -1,20 +1,29 @@
-# My Resort — Website Project
+# My Resort — Final Website Release (Phases 1–16)
 
-Static website built with HTML, CSS and vanilla JavaScript. Designed for GitHub Pages.
+Static resort website built with HTML, CSS and vanilla JavaScript for GitHub Pages.
 
 ## Pages
-Home, rooms, room details, booking request, confirmation, booking history, printable receipt, demo admin dashboard, facilities, about, contact, gallery, reviews and FAQ & Help.
+Home, room listing and room details, booking request, booking confirmation, booking history, printable receipt, admin demo, facilities, about, contact, gallery, reviews, FAQ & Help, and custom 404 page.
 
-## Demo limitations
-- Booking requests and admin status changes are stored in local browser storage only.
-- Demo requests do not confirm room availability or create real reservations.
-- No online payments or secure server-side booking database are provided.
-- Review entries are saved locally in the browser and are not published or verified.
-- Contact form opens the visitor's email application; it does not send email itself.
-- The receipt is a printable demo request summary, not a tax invoice or proof of payment.
+## Technology
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser localStorage/sessionStorage for demonstration data
 
-## Room rates
-Small Room ₹3,500/night · Big Room ₹5,000/night · Large Room ₹7,500/night.
+## Room prices (preserved)
+- Small Room: ₹3,500 per night
+- Big Room: ₹5,000 per night
+- Large Room: ₹7,500 per night
 
 ## Contact
-myresort@gmail.com · +91 12345 67890 · Indore, Madhya Pradesh, India · Availability information 24/7.
+myresort@gmail.com · +91 12345 67890 · Indore, Madhya Pradesh, India · Availability information: 24/7.
+
+## Important demo limitations
+Booking requests, booking history, admin statuses and review entries are stored only in the visitor's browser. They are not synchronized, are not a secure online database and may be cleared by browser settings. No real availability check, confirmed reservation, online payment processing, public review publishing or server-side email is implemented. Contact form opens an email application.
+
+## Deployment
+See `DEPLOYMENT-GUIDE.md` for GitHub Pages instructions and a live-site checklist. Upload the contents of this folder to the publishing root, not the ZIP file or an extra nested directory.
+
+## Release validation
+Static checks passed for JavaScript syntax, CSS brace balance, duplicate IDs, local references and page metadata. Graphical browser/mobile testing and actual GitHub Pages deployment remain to be performed.
