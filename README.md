@@ -1,4 +1,4 @@
-# My Resort — Final Website Release (Phases 1–16)
+# My Resort — Final Website Release (Phases 1–19)
 
 Static resort website built with HTML, CSS and vanilla JavaScript for GitHub Pages.
 
@@ -25,5 +25,11 @@ Booking requests, booking history, admin statuses and review entries are stored 
 ## Deployment
 See `DEPLOYMENT-GUIDE.md` for GitHub Pages instructions and a live-site checklist. Upload the contents of this folder to the publishing root, not the ZIP file or an extra nested directory.
 
+## Latest release additions (Phases 17–19)
+- Added Open Graph and Twitter summary metadata to HTML pages for improved link previews.
+- Added a search-engine crawler policy file (`robots.txt`).
+- Corrected malformed image attribute separators while preserving existing image sources and descriptions.
+- Rechecked page metadata, local navigation/assets, room prices, contact information, JavaScript syntax, CSS structure and ZIP integrity.
+
 ## Release validation
-Static checks passed for JavaScript syntax, CSS brace balance, duplicate IDs, local references and page metadata. Graphical browser/mobile testing and actual GitHub Pages deployment remain to be performed.
+Static checks passed for JavaScript syntax, CSS brace balance, duplicate IDs, local references and page metadata, including social-preview metadata. Graphical browser/mobile testing and actual GitHub Pages deployment remain to be performed.
