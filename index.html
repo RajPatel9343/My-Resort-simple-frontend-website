@@ -12,32 +12,19 @@
     <meta name="twitter:card" content="summary" />
     <link rel="stylesheet" href="style.css" />
     <meta name="theme-color" content="#082744">
-  <link rel="icon" href="My%20Resort%20Tropical%20Escape%20Logo.webp" type="image/webp">
+  <link rel="icon" href="images/my-resort-logo.webp" type="image/webp">
 </head>
   <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="My Resort home">
-        <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" loading="eager" decoding="async">
+        <img src="images/my-resort-logo.webp" alt="My Resort logo" loading="eager" decoding="async">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
         <span class="nav-toggle-icon" aria-hidden="true"></span>
         Menu
       </button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="index.html" class="active" aria-current="page">Home</a>
-        <a href="rooms.html">Our Rooms</a>
-        <a href="booking.html">Booking</a>
-        <a href="booking-history.html">Booking History</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="facilities.html">Facilities</a>
-        <a href="review.html">Reviews</a>
-        
-      
-<a href="faq.html">FAQ &amp; Help</a>
-</nav>
+      <nav id="main-nav" aria-label="Main"><a href="index.html" class="active" aria-current="page">Home</a><a href="rooms.html">Rooms</a><a href="facilities.html">Facilities</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><details class="nav-more"><summary>More</summary><div><a href="review.html">Reviews</a><a href="faq.html">FAQ &amp; Help</a><a href="booking-history.html">Booking History</a><a href="admin.html">Admin</a></div></details><a data-cta href="booking.html">Book a stay</a></nav>
     </header>
 
     <main id="main-content">
@@ -55,6 +42,8 @@
         <div class="hero-caption"><span>MY RESORT</span><span>RELAX · ENJOY · MAKE MEMORIES</span></div>
       </section>
 
+      <form class="quick-search" action="booking.html" method="get"><label>Check-in <input type="date" name="checkin" required></label><label>Check-out <input type="date" name="checkout" required></label><label>Guests <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><button class="button" type="submit">Plan this stay</button></form>
+
       <section class="home-welcome section">
         <div class="welcome-mark" aria-hidden="true">✦</div>
         <p class="eyebrow">A PLACE TO UNWIND</p>
@@ -70,23 +59,27 @@
         <div class="cards">
           <article class="room-card home-room-card">
             <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Comfortable small resort room" loading="lazy" decoding="async">
-            <div class="card-body"><p class="home-card-kicker">SIMPLE COMFORT</p><h3>Small Room</h3><p>A welcoming space for a comfortable, restful stay.</p><div class="card-bottom"><strong>₹3,500 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+            <div class="card-body"><p class="home-card-kicker">SIMPLE COMFORT</p><h3>Small Room</h3><p>A welcoming space for a comfortable, restful stay.</p><div class="card-bottom"><strong>₹3,500 <small>/ night</small></strong><a href="booking.html?room=small#booking-form">Book now →</a></div></div>
           </article>
           <article class="room-card home-room-card">
             <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85" alt="Spacious and elegant resort room" loading="lazy" decoding="async">
-            <div class="card-body"><p class="home-card-kicker">MORE ROOM TO RELAX</p><h3>Big Room</h3><p>Extra space to settle in and enjoy your getaway.</p><div class="card-bottom"><strong>₹5,000 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+            <div class="card-body"><p class="home-card-kicker">MORE ROOM TO RELAX</p><h3>Big Room</h3><p>Extra space to settle in and enjoy your getaway.</p><div class="card-bottom"><strong>₹5,000 <small>/ night</small></strong><a href="booking.html?room=big#booking-form">Book now →</a></div></div>
           </article>
           <article class="room-card home-room-card">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85" alt="Large resort room with a view" loading="lazy" decoding="async">
-            <div class="card-body"><p class="home-card-kicker">SPACE FOR EVERYONE</p><h3>Large Room</h3><p>A spacious option for families and group stays.</p><div class="card-bottom"><strong>₹7,500 <small>/ night</small></strong><a href="booking.html">Book now →</a></div></div>
+            <div class="card-body"><p class="home-card-kicker">SPACE FOR EVERYONE</p><h3>Large Room</h3><p>A spacious option for families and group stays.</p><div class="card-bottom"><strong>₹7,500 <small>/ night</small></strong><a href="booking.html?room=large#booking-form">Book now →</a></div></div>
           </article>
         </div>
       </section>
+
+      <section class="section stay-ideas"><p class="eyebrow">STAY IDEAS</p><h2>Choose your kind of break</h2><div><article><p class="eyebrow">FOR TWO</p><h3>Quiet couple’s break</h3><p>A Small Room for up to 2 guests, from ₹3,500 a night.</p><a href="booking.html?room=small#booking-form">Plan this stay →</a></article><article><p class="eyebrow">MORE SPACE</p><h3>Unhurried getaway</h3><p>A Big Room with a lounge corner, ₹5,000 a night.</p><a href="booking.html?room=big#booking-form">Plan this stay →</a></article><article><p class="eyebrow">FAMILY</p><h3>Together time</h3><p>A Large Room for up to 4 guests, ₹7,500 a night.</p><a href="booking.html?room=large#booking-form">Plan this stay →</a></article></div></section>
 
       <section class="home-experience section">
         <div class="experience-image-wrap"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1100&q=85" alt="Resort pool surrounded by tropical greenery" loading="lazy" decoding="async"><span class="image-label">A MOMENT OF CALM</span></div>
         <div class="experience-copy"><p class="eyebrow">THE MY RESORT FEELING</p><h2>More than a place to stay.</h2><p class="section-copy">From the first welcome to the little details of your visit, we want your time away to feel easy and memorable.</p><ul class="experience-points"><li><span>01</span> A comfortable space to relax</li><li><span>02</span> Room options for different stays</li><li><span>03</span> Simple booking and helpful information</li></ul><a class="button" href="about.html">Discover My Resort</a></div>
       </section>
+
+      <section class="section home-facilities"><h2>At the resort</h2><ul><li><h3>Swimming Pool</h3></li><li><h3>Restaurant &amp; Dining</h3></li><li><h3>Free Wi-Fi</h3></li><li><h3>Parking</h3></li><li><h3>Room Service</h3></li><li><h3>Garden &amp; Relaxation</h3></li></ul><a class="home-outline-link" href="facilities.html">See all facilities</a></section>
 
       <section class="home-gallery section pale">
         <div class="section-heading"><div><p class="eyebrow">A GLIMPSE OF THE GETAWAY</p><h2>Take a look around</h2></div><a class="home-outline-link" href="gallery.html">Visit the gallery <span aria-hidden="true">→</span></a></div>
@@ -97,6 +90,10 @@
         </div>
       </section>
 
+      <section class="section home-faq"><h2>Before you book</h2><details><summary>Is my booking confirmed online?</summary><p>No. This site records a demo request in your browser. It is not sent to the resort, and no payment is taken.</p></details><details><summary>How is the estimate calculated?</summary><p>Nightly room rate × number of nights × number of rooms.</p></details><details><summary>How do I contact the resort?</summary><p>Email myresort@gmail.com or call +91 12345 67890.</p></details><a class="home-outline-link" href="faq.html">See all questions</a></section>
+
+      <section class="section pale home-reviews"><h2>Guest reviews</h2><div id="local-review-list" tabindex="0" aria-label="Guest reviews"></div><div class="slider-controls"><button type="button" data-slide="-1">Previous</button><button type="button" data-slide="1">Next</button></div><p>Reviews saved in this browser appear here.</p><a class="home-outline-link" href="review.html">Write a review</a></section>
+
       <section class="home-cta"><p class="eyebrow">YOUR BREAK IS CALLING</p><h2>Ready to make a memory?</h2><p>Explore the rooms and plan your next stay at My Resort.</p><a class="button button-light" href="booking.html">Plan Your Stay <span aria-hidden="true">→</span></a></section>
     </main>
 
@@ -105,7 +102,7 @@
         <div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div>
         <div class="footer-box"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li><li><a href="booking.html">Booking</a></li><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="review.html">Reviews</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ &amp; Help</a></li></ul></div>
         <div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Address: Indore, Madhya Pradesh, India</p><p>Opening Hours: 24/7</p></div>
-        <div class="footer-box team-box"><h3>Our Team</h3><div class="team-member"><p><strong>Raj Patel</strong></p><a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Priyanka Yadav</strong></p><a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Purnima Patidar</strong></p><a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Raja Dhangar</strong></p><a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+        <div class="footer-box"><h3>Stay</h3><ul><li><a href="small-room.html">Small Room</a></li><li><a href="big-room.html">Big Room</a></li><li><a href="large-room.html">Large Room</a></li><li><a href="facilities.html">Facilities</a></li></ul></div><div class="footer-box team-box"><h3>Our Team</h3><div class="team-member"><p><strong>Raj Patel</strong></p><a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Priyanka Yadav</strong></p><a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Purnima Patidar</strong></p><a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Raja Dhangar</strong></p><a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
       </div>
       <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><div><a href="index.html">Home</a></div></div>
     </footer>

@@ -88,6 +88,7 @@ if (bookingForm) {
   const nightsOutput = bookingForm.querySelector("#summary-nights");
   const totalOutput = bookingForm.querySelector("#summary-total");
   const messageOutput = bookingForm.querySelector("#summary-message");
+  const countInput = bookingForm.querySelector("#room-count");
   const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const localToday = getLocalDateString();
   checkinInput.min = localToday;
@@ -108,7 +109,7 @@ if (bookingForm) {
     if (rate && checkin && checkout && checkout > checkin) {
       const nights = Math.round((new Date(checkout + "T00:00:00") - new Date(checkin + "T00:00:00")) / 86400000);
       nightsOutput.textContent = nights + (nights === 1 ? " night" : " nights");
-      totalOutput.textContent = money.format(rate * nights);
+      totalOutput.textContent = money.format(rate * nights * Number(countInput.value));
       messageOutput.textContent = "Estimate only. Final availability and charges must be confirmed by the resort.";
     } else {
       nightsOutput.textContent = "—";
@@ -117,7 +118,7 @@ if (bookingForm) {
     }
   }
 
-  [roomSelect, checkinInput, checkoutInput].forEach(function (field) {
+  [roomSelect, countInput, checkinInput, checkoutInput].forEach(function (field) {
     field.addEventListener("change", updateBookingEstimate);
   });
 
@@ -144,14 +145,14 @@ if (bookingForm) {
       name: bookingForm.querySelector("#fullname").value.trim(),
       email: bookingForm.querySelector("#email").value.trim(),
       phone: bookingForm.querySelector("#phone").value.trim(),
-      room: selectedRoom.textContent.split("—")[0].trim(),
+      room: selectedRoom.textContent.split("—")[0].trim() + (countInput.value > 1 ? " × " + countInput.value : ""),
       checkin: checkinInput.value,
       checkout: checkoutInput.value,
       guests: Number(bookingForm.querySelector("#guests").value),
       requests: bookingForm.querySelector("#requests").value.trim(),
       rate: rate,
       nights: nights,
-      total: rate * nights,
+      total: rate * nights * Number(countInput.value),
       status: "Demo request — not confirmed",
       bookingStatus: "Pending review"
     };
@@ -251,7 +252,7 @@ if (historyList) {
       const newCheckout=window.prompt("Check-out (YYYY-MM-DD):",item.checkout||"");
       if(newCheckout===null) return;
       const today = getLocalDateString();
-      if(!newName.trim() || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newEmail.trim()) ||
+      if(!newName.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail.trim()) ||
          !isValidDateString(newCheckin) || !isValidDateString(newCheckout) ||
          newCheckin < today || newCheckout <= newCheckin) {
         window.alert("Please enter a guest name, valid email, and real dates from today onward. Check-out must be after check-in."); return;
@@ -259,7 +260,7 @@ if (historyList) {
       const rates={"Small Room":3500,"Big Room":5000,"Large Room":7500};
       const nights=Math.round((new Date(newCheckout+"T00:00:00")-new Date(newCheckin+"T00:00:00"))/86400000);
       item.name=newName.trim(); item.email=newEmail.trim(); item.checkin=newCheckin; item.checkout=newCheckout; item.nights=nights;
-      item.total=(rates[item.room]||Number(item.rate)||0)*nights; item.bookingStatus="Pending review"; item.status="Edited demo request — not confirmed";
+      item.total=(Number(item.rate)||rates[item.room.split(" ×")[0]]||0)*nights*(parseInt(item.room.split("×")[1],10)||1); item.bookingStatus="Pending review"; item.status="Edited demo request — not confirmed";
     }
     if (!saveBookings(bookings)) {
       window.alert("Could not save this change in browser storage. Your previous saved data is unchanged.");
@@ -547,9 +548,262 @@ if(contactForm) {
     if(!contactForm.reportValidity()) return;
     const fields=new FormData(contactForm);
     const subject=fields.get("subject")||"My Resort enquiry";
-    const body=["Name: "+(fields.get("name")||""),"Email: "+(fields.get("email")||""),"Message:",(fields.get("message")||"")].join("\n");
+    const body=["Name: "+(fields.get("name")||""),"Email: "+(fields.get("email")||""),"Phone: "+(fields.get("phone")||"Not given"),"Message:",(fields.get("message")||"")].join("\n");
     const feedback=document.querySelector("#contact-feedback");
     if(feedback) feedback.textContent="Your email application will open with the enquiry prepared. Please review and send it there.";
     window.location.href="mailto:myresort@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   });
+}
+
+// Room and gallery filters, price sorting, and the "More" menu.
+function setupFilter(attr, items, keyOf) {
+  const buttons = document.querySelectorAll("[data-" + attr + "]");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const choice = button.getAttribute("data-" + attr);
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      items.forEach(function (item) { item.hidden = choice !== "all" && keyOf(item) !== choice; });
+    });
+  });
+}
+const roomCards = Array.from(document.querySelectorAll(".room-detail-card"));
+setupFilter("room", roomCards, function (card) {
+  return card.querySelector("h3").textContent.trim().split(" ")[0].toLowerCase();
+});
+setupFilter("photo", Array.from(document.querySelectorAll("main .cards > .room-card")), function (card) {
+  const alt = card.querySelector("img").alt.toLowerCase();
+  if (alt.includes("pool")) return "pool";
+  return /bedroom|lounge/.test(alt) ? "room" : "property";
+});
+const roomSort = document.querySelector("#room-sort");
+if (roomSort) {
+  roomSort.addEventListener("change", function () {
+    const price = function (card) { return Number(card.querySelector(".card-bottom strong").firstChild.textContent.replace(/\D/g, "")); };
+    const sorted = roomCards.slice();
+    if (roomSort.value) sorted.sort(function (a, b) { return (price(a) - price(b)) * (roomSort.value === "asc" ? 1 : -1); });
+    sorted.forEach(function (card) { card.parentElement.appendChild(card); });
+  });
+}
+const moreMenu = document.querySelector(".nav-more");
+if (moreMenu) {
+  document.addEventListener("click", function (e) { if (!moreMenu.contains(e.target)) moreMenu.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") moreMenu.open = false; });
+}
+
+// Previous and next buttons for the image viewer.
+const viewer = document.querySelector(".gallery-lightbox");
+if (viewer) {
+  const picture = viewer.querySelector("img");
+  let current = 0;
+  galleryImages.forEach(function (img, i) {
+    img.addEventListener("click", function () { current = i; });
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") current = i; });
+  });
+  const step = function (direction) {
+    const shown = galleryImages.filter(function (img) { return !img.closest("[hidden]"); });
+    const at = shown.indexOf(galleryImages[current]);
+    const next = shown[(at + direction + shown.length) % shown.length];
+    current = galleryImages.indexOf(next);
+    picture.src = next.src; picture.alt = next.alt;
+    viewer.querySelector("p").textContent = next.alt;
+  };
+  [["prev", "‹", "Previous image", -1], ["next", "›", "Next image", 1]].forEach(function (item) {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "lightbox-arrow " + item[0];
+    button.textContent = item[1]; button.setAttribute("aria-label", item[2]);
+    button.addEventListener("click", function () { step(item[3]); });
+    viewer.querySelector(".lightbox-dialog").appendChild(button);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (viewer.hidden) return;
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+}
+
+// Room details popup, built from the room card.
+if (roomCards.length && window.HTMLDialogElement) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "room-dialog";
+  document.body.appendChild(dialog);
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  roomCards.forEach(function (card) {
+    const link = card.querySelector(".room-details-link");
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      const close = document.createElement("button");
+      close.type = "button"; close.className = "room-dialog-close"; close.textContent = "Close";
+      close.addEventListener("click", function () { dialog.close(); });
+      const image = card.querySelector("img").cloneNode();
+      ["tabindex", "role", "aria-label"].forEach(function (a) { image.removeAttribute(a); });
+      const body = card.querySelector(".card-body").cloneNode(true);
+      const full = body.querySelector(".room-details-link");
+      full.textContent = "Open full page";
+      dialog.setAttribute("aria-label", card.querySelector("h3").textContent);
+      dialog.replaceChildren(close, image, body);
+      dialog.showModal();
+    });
+  });
+}
+
+// Pre-fill the booking form from the homepage search.
+if (bookingForm) {
+  const query = new URLSearchParams(window.location.search);
+  ["checkin", "checkout", "guests"].forEach(function (name) {
+    if (query.get(name)) bookingForm.elements[name].value = query.get(name);
+  });
+  bookingForm.elements.checkin.dispatchEvent(new Event("change"));
+}
+const quickSearch = document.querySelector(".quick-search");
+if (quickSearch) {
+  const arrive = quickSearch.elements.checkin, leave = quickSearch.elements.checkout;
+  arrive.min = leave.min = getLocalDateString();
+  const checkDates = function () {
+    leave.setCustomValidity(leave.value && leave.value <= arrive.value ? "Check-out must be after check-in." : "");
+  };
+  arrive.addEventListener("change", checkDates);
+  leave.addEventListener("change", checkDates);
+}
+
+// Review slider.
+document.querySelectorAll("[data-slide]").forEach(function (button) {
+  const list = document.querySelector("#local-review-list");
+  button.parentElement.hidden = list.children.length < 2;
+  button.addEventListener("click", function () {
+    list.scrollBy({ left: Number(button.dataset.slide) * list.clientWidth, behavior: "smooth" });
+  });
+});
+
+// Scroll reveal, skipped when the visitor prefers reduced motion.
+if (window.IntersectionObserver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.add("shown"); watcher.unobserve(entry.target); }
+    });
+  });
+  document.querySelectorAll("main > section + section").forEach(function (section) {
+    section.classList.add("reveal"); watcher.observe(section);
+  });
+}
+
+// Floating call, booking and back-to-top buttons.
+const floating = document.createElement("div");
+floating.className = "floating-actions";
+floating.innerHTML = '<button type="button" hidden>Top</button><a href="tel:+911234567890">Call</a><a href="booking.html">Book</a>';
+document.body.appendChild(floating);
+const topButton = floating.querySelector("button");
+topButton.addEventListener("click", function () { window.scrollTo({ top: 0 }); });
+window.addEventListener("scroll", function () { topButton.hidden = window.scrollY < 600; }, { passive: true });
+
+// Welcome note: once per visit, on the homepage only.
+if (quickSearch && !safeStorageGet(sessionStorage, "myResortWelcomed", "")) {
+  const note = document.createElement("aside");
+  note.className = "welcome-note";
+  note.innerHTML = '<p>Welcome to My Resort.</p><a href="rooms.html">See rooms and prices</a><button type="button">Dismiss</button>';
+  setTimeout(function () { document.body.appendChild(note); safeStorageSet(sessionStorage, "myResortWelcomed", "yes"); }, 4000);
+  note.querySelector("button").addEventListener("click", function () { note.remove(); });
+}
+
+// Header gets compact after scrolling.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) window.addEventListener("scroll", function () {
+  siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+}, { passive: true });
+
+// Homepage hero image cross-fade.
+const hero = document.querySelector(".home-hero");
+if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const slides = ["1571896349842-33c89424de2d", "1540541338287-41700207dee6", "1566073771259-6a8506099945"].map(function (id) {
+    const slide = document.createElement("div");
+    slide.className = "hero-slide";
+    const url = "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=1800&q=80";
+    const test = new Image();
+    test.onload = function () {
+      slide.style.backgroundImage = "linear-gradient(90deg,rgba(5,28,49,.88),rgba(5,28,49,.5) 50%,rgba(5,28,49,.15)),url('" + url + "')";
+      slide.dataset.ready = "yes";
+    };
+    test.src = url;
+    hero.prepend(slide);
+    return slide;
+  });
+  let shownSlide = -1;
+  setInterval(function () {
+    const ready = slides.filter(function (s) { return s.dataset.ready; });
+    if (!ready.length) return;
+    shownSlide = (shownSlide + 1) % ready.length;
+    slides.forEach(function (s) { s.classList.toggle("on", s === ready[shownSlide]); });
+  }, 6000);
+}
+
+// Booking: preselect the room and check guest capacity.
+if (bookingForm) {
+  const fields = bookingForm.elements;
+  const capacity = { small: 2, big: 2, large: 4 };
+  function checkCapacity() {
+    const max = capacity[fields.room.value] * Number(fields.roomCount.value);
+    fields.guests.setCustomValidity(max && Number(fields.guests.value) > max ?
+      "This selection sleeps up to " + max + " guests. Add a room or choose a larger one." : "");
+    if (fields.guests.validationMessage) fields.guests.reportValidity();
+  }
+  [fields.room, fields.roomCount, fields.guests].forEach(function (field) {
+    field.addEventListener("change", checkCapacity);
+  });
+  const chosen = new URLSearchParams(window.location.search).get("room");
+  if (capacity[chosen]) {
+    fields.room.value = chosen;
+    fields.room.dispatchEvent(new Event("change"));
+  }
+}
+
+// Swipe between photos in the image viewer.
+if (viewer) {
+  let startX = 0;
+  viewer.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (e) {
+    const moved = e.changedTouches[0].clientX - startX;
+    if (Math.abs(moved) > 50) viewer.querySelector(moved < 0 ? ".lightbox-arrow.next" : ".lightbox-arrow.prev").click();
+  });
+}
+
+// Newsletter: no server, so it prepares an email for the visitor to send.
+const footerColumns = document.querySelector(".footer-container");
+if (footerColumns) {
+  const signup = document.createElement("form");
+  signup.className = "footer-box newsletter";
+  signup.innerHTML = '<h3>Newsletter</h3><label for="news-email">Email address</label><input id="news-email" type="email" required><button class="button" type="submit">Subscribe by email</button><p role="status"></p>';
+  signup.addEventListener("submit", function (event) {
+    event.preventDefault();
+    signup.querySelector("p").textContent = "Send the prepared email to finish. Nothing is sent from this website.";
+    window.location.href = "mailto:myresort@gmail.com?subject=Newsletter%20request&body=" +
+      encodeURIComponent("Please add " + signup.querySelector("input").value + " to the newsletter.");
+  });
+  footerColumns.appendChild(signup);
+}
+
+// Booking: let the guest check the summary before the demo request is saved.
+if (bookingForm && window.HTMLDialogElement) {
+  const confirmDialog = document.createElement("dialog");
+  confirmDialog.className = "confirm-dialog";
+  confirmDialog.setAttribute("aria-label", "Check your booking request");
+  confirmDialog.innerHTML = '<h2>Check your request</h2><p></p><p>This is a demo. No room is reserved and no payment is taken.</p><button class="button" type="button">Save request</button><button type="button">Go back</button>';
+  document.body.appendChild(confirmDialog);
+  const actions = confirmDialog.querySelectorAll("button");
+  let approved = false;
+  bookingForm.addEventListener("submit", function (event) {
+    if (approved || !bookingForm.checkValidity()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const fields = bookingForm.elements;
+    confirmDialog.querySelector("p").textContent = fields.room.options[fields.room.selectedIndex].text +
+      " × " + fields.roomCount.value + ", " + formatDate(fields.checkin.value) + " to " + formatDate(fields.checkout.value) +
+      ". Estimated total: " + document.querySelector("#summary-total").textContent;
+    confirmDialog.showModal();
+  }, true);
+  actions[0].addEventListener("click", function () {
+    approved = true;
+    confirmDialog.close();
+    bookingForm.requestSubmit();
+    approved = false;
+  });
+  actions[1].addEventListener("click", function () { confirmDialog.close(); });
 }
