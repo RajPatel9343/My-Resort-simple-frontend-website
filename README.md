@@ -23,4 +23,5 @@ Premium_Resort_Website_Final/
 ├── style.css
 └── images/
     └── my-resort-logo.webp
+    └── other usfull images 
 ```
