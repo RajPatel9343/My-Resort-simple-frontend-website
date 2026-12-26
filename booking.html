@@ -12,31 +12,19 @@
   <link rel="stylesheet" href="style.css" />
   <meta name="theme-color" content="#082744">
   <meta name="description" content="Book Your Stay | My Resort at My Resort in Indore, Madhya Pradesh.">
-  <link rel="icon" href="My%20Resort%20Tropical%20Escape%20Logo.webp" type="image/webp">
+  <link rel="icon" href="images/my-resort-logo.webp" type="image/webp">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <a class="brand" href="index.html">
-    <img src="My%20Resort%20Tropical%20Escape%20Logo.webp" alt="My Resort logo" loading="eager" decoding="async">
+    <img src="images/my-resort-logo.webp" alt="My Resort logo" loading="eager" decoding="async">
     <span class="logo">My <span>Resort</span></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
     <span class="nav-toggle-icon" aria-hidden="true"></span>Menu
   </button>
-  <nav id="main-nav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="rooms.html">Our Rooms</a>
-    <a href="facilities.html">Facilities</a>
-    <a href="booking.html" class="active" aria-current="page">Booking</a>
-    <a href="booking-history.html">Booking History</a>
-    <a href="about.html">About Us</a>
-    <a href="contact.html">Contact Us</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="review.html">Reviews</a>
-  
-<a href="faq.html">FAQ &amp; Help</a>
-</nav>
+  <nav id="main-nav" aria-label="Main"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="facilities.html">Facilities</a><a href="gallery.html">Gallery</a><a href="about.html">About</a><a href="contact.html">Contact</a><details class="nav-more"><summary>More</summary><div><a href="review.html">Reviews</a><a href="faq.html">FAQ &amp; Help</a><a href="booking-history.html">Booking History</a><a href="admin.html">Admin</a></div></details><a data-cta href="booking.html" class="active" aria-current="page">Book a stay</a></nav>
 </header>
 <main id="main-content">
 <section class="page-banner"><p class="eyebrow">BOOK YOUR GETAWAY</p><h1>Make a reservation</h1><p>Choose your room and share your stay details.</p></section>
@@ -54,6 +42,7 @@
     <div class="form-group"><label for="email">Email address</label><input id="email" name="email" type="email" maxlength="254" placeholder="you@example.com" autocomplete="email" required /></div>
     <div class="form-group"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" maxlength="20" placeholder="Enter phone number" autocomplete="tel" required pattern="[0-9+()\-\s]{7,20}" title="Enter a valid phone number" /></div>
     <div class="form-group"><label for="room">Select a room</label><select id="room" name="room" required><option value="">Choose a room</option><option value="small" data-price="3500">Small Room — ₹3,500 / night</option><option value="big" data-price="5000">Big Room — ₹5,000 / night</option><option value="large" data-price="7500">Large Room — ₹7,500 / night</option></select></div>
+    <div class="form-group"><label for="room-count">Number of rooms</label><select id="room-count" name="roomCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
     <div class="form-row">
       <div class="form-group"><label for="checkin">Check-in date</label><input id="checkin" name="checkin" type="date" required /></div>
       <div class="form-group"><label for="checkout">Check-out date</label><input id="checkout" name="checkout" type="date" required /></div>
@@ -74,23 +63,14 @@
 </section>
 </main>
 <footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div>
-    <div class="footer-box"><h3>Quick Links</h3><ul>
-      <li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li>
-      <li><a href="booking.html">Booking</a></li><li><a href="booking-history.html">Booking History</a></li><li><a href="about.html">About Us</a></li>
-      <li><a href="gallery.html">Gallery</a></li><li><a href="review.html">Reviews</a></li>
-      <li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ &amp; Help</a></li></ul></div>
-    <div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Address: Indore, Madhya Pradesh, India</p><p>Opening Hours: 24/7</p></div>
-    <div class="footer-box team-box"><h3>Our Team</h3>
-      <div class="team-member"><p><strong>Raj Patel</strong></p><a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <div class="team-member"><p><strong>Priyanka Yadav</strong></p><a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <div class="team-member"><p><strong>Purnima Patidar</strong></p><a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-      <div class="team-member"><p><strong>Raja Dhangar</strong></p><a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-    </div>
-  </div>
-  <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><a href="index.html">Home</a></div>
-</footer>
+      <div class="footer-container">
+        <div class="footer-box"><a class="footer-logo" href="index.html">My <span>Resort</span></a><p>Relax, enjoy and make memories.</p></div>
+        <div class="footer-box"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="rooms.html">Our Rooms</a></li><li><a href="booking.html">Booking</a></li><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="review.html">Reviews</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="faq.html">FAQ &amp; Help</a></li></ul></div>
+        <div class="footer-box"><h3>Contact Us</h3><p>Email: myresort@gmail.com</p><p>Phone: +91 12345 67890</p><p>Address: Indore, Madhya Pradesh, India</p><p>Opening Hours: 24/7</p></div>
+        <div class="footer-box"><h3>Stay</h3><ul><li><a href="small-room.html">Small Room</a></li><li><a href="big-room.html">Big Room</a></li><li><a href="large-room.html">Large Room</a></li><li><a href="facilities.html">Facilities</a></li></ul></div><div class="footer-box team-box"><h3>Our Team</h3><div class="team-member"><p><strong>Raj Patel</strong></p><a href="https://github.com/RajPatel9343" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/raj-patel-625a8938a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Priyanka Yadav</strong></p><a href="https://github.com/0832cs251245priyanka-design" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/priyanka-yadav-a48b45413/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Purnima Patidar</strong></p><a href="https://github.com/0832cs251248purnima-rgb" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/purnima-patidar-2a3497445/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><div class="team-member"><p><strong>Raja Dhangar</strong></p><a href="https://github.com/0832cs251251raja-prog" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 My Resort. All rights reserved.</p><div><a href="index.html">Home</a></div></div>
+    </footer>
 <script src="script.js"></script>
 </body>
 </html>
